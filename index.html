@@ -1576,7 +1576,77 @@
       };
 
       $scope.initiate = function(data) {
-        $scope.categories = data || [];
+        var baseCategories = Array.isArray(data) ? data.slice() : [];
+        var existingLinks = {};
+        baseCategories.forEach(function(cat) {
+          (cat.subcategories || []).forEach(function(sub) {
+            (sub.items || []).forEach(function(item) {
+              if (item && item.l) existingLinks[item.l] = true;
+            });
+          });
+        });
+
+        var extraCategory = {
+          category_title: "Multilingual Tests, Matras & Word Reading",
+          category_description: "Alphabet tests, matras/harakaat, Telugu othulu, and syllable-based word reading across English, Telugu, Hindi, Urdu, and Arabic.",
+          subcategories: [
+            {
+              subcategory_title: "English",
+              items: [
+                { t: "English Alphabet Test", d: "Listen to English letter sounds and pick the matching letter with live scoring.", l: "englishTest.html" },
+                { t: "English Word Reading", d: "Learn, practise building words, and test reading skills in English.", l: "wordReading.html?lang=en" }
+              ]
+            },
+            {
+              subcategory_title: "Telugu",
+              items: [
+                { t: "Telugu Alphabet Test", d: "Listen to Telugu vowel or consonant sounds and pick the matching letter.", l: "teluguTest.html" },
+                { t: "Telugu Matras (గుణింతాలు)", d: "Interactive consonant + matra builder with audio pronunciation.", l: "teluguMatra.html" },
+                { t: "Telugu Othulu (ఒత్తులు)", d: "Double and conjunct Telugu consonants with example words and audio.", l: "teluguOthulu.html" },
+                { t: "Telugu Word Reading", d: "Learn, practise building words, and test reading skills in Telugu.", l: "wordReading.html?lang=te" }
+              ]
+            },
+            {
+              subcategory_title: "Hindi",
+              items: [
+                { t: "Hindi Alphabet Test", d: "Listen to Hindi vowel or consonant sounds and pick the matching letter.", l: "hindiTest.html" },
+                { t: "Hindi Matras (मात्राएँ)", d: "Explore Hindi matras and barakhadi interactively with audio.", l: "hindiMatra.html" },
+                { t: "Hindi Word Reading", d: "Learn, practise building words, and test reading skills in Hindi.", l: "wordReading.html?lang=hi" }
+              ]
+            },
+            {
+              subcategory_title: "Urdu",
+              items: [
+                { t: "Urdu Alphabet Chart", d: "Interactive Urdu alphabet chart (حروفِ تہجی) with audio.", l: "urduAlpha.html" },
+                { t: "Urdu Alphabet Test", d: "Listen to Urdu letter sounds and pick the matching letter.", l: "urduTest.html" },
+                { t: "Urdu Harakaat (اعراب)", d: "Explore Zabar, Zer, Pesh, and vowel marks interactively.", l: "urduMatra.html" },
+                { t: "Urdu Word Reading", d: "Learn, practise building words, and test reading skills in Urdu.", l: "wordReading.html?lang=ur" }
+              ]
+            },
+            {
+              subcategory_title: "Arabic",
+              items: [
+                { t: "Arabic Alphabet Chart", d: "Interactive Arabic alphabet chart (الحروف العربية) with audio.", l: "arabicAlpha.html" },
+                { t: "Arabic Alphabet Test", d: "Listen to Arabic letter sounds and pick the matching letter.", l: "arabicTest.html" },
+                { t: "Arabic Harakaat (الحركات)", d: "Explore Fatha, Kasra, Damma, and Sukoon interactively.", l: "arabicMatra.html" },
+                { t: "Arabic Word Reading", d: "Learn, practise building words, and test reading skills in Arabic.", l: "wordReading.html?lang=ar" }
+              ]
+            }
+          ]
+        };
+
+        extraCategory.subcategories = extraCategory.subcategories.map(function(sub) {
+          return {
+            subcategory_title: sub.subcategory_title,
+            items: sub.items.filter(function(item) { return !existingLinks[item.l]; })
+          };
+        }).filter(function(sub) { return sub.items.length > 0; });
+
+        if (extraCategory.subcategories.length > 0) {
+          baseCategories.push(extraCategory);
+        }
+
+        $scope.categories = baseCategories;
         $scope.syncWorkspace();
         document.body.classList.add("catalog-ready");
         updateHeaderLinksForCatalog(true);
