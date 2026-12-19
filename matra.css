@@ -1,0 +1,154 @@
+body {
+  background-image: url('images/space1.jpeg');
+  background-size: cover;
+  background-attachment: fixed;
+  color: #fff;
+}
+
+.header-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.matra-shell {
+  width: min(1040px, calc(100% - 28px));
+  margin: 0 auto 48px;
+}
+
+.panel {
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(10, 15, 30, 0.68);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  margin-bottom: 24px;
+}
+
+.panel-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.panel-sub {
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  text-align: center;
+}
+
+.consonant-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cons-btn {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cons-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-2px);
+}
+
+.cons-btn.active {
+  background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 100%);
+  color: #222;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(255, 154, 158, 0.45);
+}
+
+.matra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.matra-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  color: #fff;
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.matra-card:hover {
+  transform: translateY(-4px) scale(1.04);
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.matra-card.active {
+  border-color: #4facfe;
+  background: rgba(79, 172, 254, 0.25);
+  box-shadow: 0 0 20px rgba(79, 172, 254, 0.45);
+}
+
+.matra-syllable {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.matra-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffd166;
+}
+
+.matra-name {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.play-all-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.play-all-btn {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #0b1628;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 242, 254, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.play-all-btn:hover {
+  transform: scale(1.04);
+}

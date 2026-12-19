@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="validate.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="matra.css">
+  <title>Telugu Matras (గుణింతాలు)</title>
+  <style>
+    body {
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body ng-app="newApp">
+  <div ng-controller="appCtrl" id="controller">
+    <div class="header">
+      <h1>తెలుగు గుణింతాలు (మాత్రలు)</h1>
+      <div class="header-links">
+        <a href="teluguAlpha.html">Alphabet Chart</a>
+        <a href="teluguTest.html">Take Test</a>
+        <a href="index.html">Go to Home</a>
+      </div>
+    </div>
+
+    <loader id="loader"></loader>
+
+    <div class="matra-shell ng-cloak">
+      <div class="panel">
+        <h2 class="panel-title">Select a Consonant (హల్లు)</h2>
+        <p class="panel-sub">Tap any consonant to build its full గుణింతం, then tap any card to hear it.</p>
+        <div class="consonant-bar">
+          <button type="button"
+                  class="cons-btn"
+                  ng-repeat="c in consonants"
+                  ng-class="{active: selectedConsonant === c}"
+                  ng-click="selectConsonant(c)">
+            {{c}}
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">{{selectedConsonant}} గుణింతం</h2>
+        <div class="play-all-wrap">
+          <button type="button" class="play-all-btn" ng-click="togglePlayAll()">
+            {{playingAll ? '⏹ Stop' : '🔊 Play All'}}
+          </button>
+        </div>
+
+        <div class="matra-grid">
+          <button type="button"
+                  class="matra-card"
+                  ng-repeat="m in matras track by $index"
+                  ng-class="{active: activeIdx === $index}"
+                  ng-click="playMatra(m, $index)">
+            <span class="matra-syllable">{{combinedText(m)}}</span>
+            <span class="matra-meta">
+              <span>{{m.vowel}}</span>
+              <span ng-if="m.sign">→ {{m.displaySign || m.sign}}</span>
+            </span>
+            <span class="matra-name">{{m.name}}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.MATRA_CONFIG = {
+      speechLang: 'te-IN',
+      consonants: [
+        "క", "ఖ", "గ", "ఘ",
+        "చ", "ఛ", "జ", "ఝ",
+        "ట", "ఠ", "డ", "ఢ", "ణ",
+        "త", "థ", "ద", "ధ", "న",
+        "ప", "ఫ", "బ", "భ", "మ",
+        "య", "ర", "ల", "వ", "శ", "ష", "స", "హ",
+        "ళ", "క్ష", "ఱ"
+      ],
+      matras: [
+        { vowel: "అ", sign: "", displaySign: "—", name: "తలకట్టు (a)" },
+        { vowel: "ఆ", sign: "ా", name: "దీర్ఘం (aa)" },
+        { vowel: "ఇ", sign: "ి", name: "గుడి (i)" },
+        { vowel: "ఈ", sign: "ీ", name: "గుడి దీర్ఘం (ee)" },
+        { vowel: "ఉ", sign: "ు", name: "కొమ్ము (u)" },
+        { vowel: "ఊ", sign: "ూ", name: "కొమ్ము దీర్ఘం (oo)" },
+        { vowel: "ఋ", sign: "ృ", name: "వట్రుసుడి (ru)" },
+        { vowel: "ఎ", sign: "ె", name: "ఎత్వం (e)" },
+        { vowel: "ఏ", sign: "ే", name: "ఏత్వం (ae)" },
+        { vowel: "ఐ", sign: "ై", name: "ఐత్వం (ai)" },
+        { vowel: "ఒ", sign: "ొ", name: "ఒత్వం (o)" },
+        { vowel: "ఓ", sign: "ో", name: "ఓత్వం (oo)" },
+        { vowel: "ఔ", sign: "ౌ", name: "ఔత్వం (au)" },
+        { vowel: "అం", sign: "ం", name: "సున్నా (am)" },
+        { vowel: "అః", sign: "ః", name: "విసర్గ (aha)" }
+      ]
+    };
+  </script>
+  <script src="matra.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZCM5PW9N9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1ZCM5PW9N9');
+  </script>
+</body>
+</html>

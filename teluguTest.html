@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="validate.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.0.1"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="alphabet-test.css">
+  <title>Telugu Alphabet Test</title>
+  <style>
+    body {
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body ng-app="newApp">
+  <div ng-controller="appCtrl" id="controller">
+    <div class="header">
+      <h1>తెలుగు వర్ణమాల పరీక్ష</h1>
+      <div class="header-links">
+        <a href="teluguAlpha.html">Alphabet Chart</a>
+        <a href="index.html">Go to Home</a>
+      </div>
+    </div>
+
+    <loader id="loader"></loader>
+
+    <div class="test-shell">
+      <div class="panel ng-cloak" ng-if="stage === 'start'">
+        <h2 style="margin-top:0;">Listen &amp; Pick the Right Letter</h2>
+        <p style="color:rgba(255,255,255,0.85); font-size:17px;">
+          Choose a letter group, listen to the sound, and tap the matching Telugu letter.
+        </p>
+
+        <div class="mode-buttons">
+          <button type="button"
+                  class="mode-btn"
+                  ng-class="{active: selectedMode === m.id}"
+                  ng-repeat="m in modes"
+                  ng-click="selectMode(m.id)">
+            {{m.label}}
+          </button>
+        </div>
+
+        <button type="button"
+                class="primary-btn"
+                ng-click="startTest()"
+                ng-disabled="!audioReady">
+          Start Test ({{questionLimit}} Questions)
+        </button>
+        <div class="status-note" ng-if="!audioReady">
+          Loading Telugu audio data...
+        </div>
+      </div>
+
+      <div class="panel ng-cloak" ng-if="stage === 'quiz'">
+        <div class="hud">
+          <div class="hud-pill">Question {{currentIndex + 1}} / {{questions.length}}</div>
+          <div class="hud-pill">Score: {{score}}</div>
+          <div class="hud-pill" ng-if="streak > 1">Streak: {{streak}} 🔥</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" ng-style="{width: ((currentIndex + (answered ? 1 : 0)) / questions.length * 100) + '%'}"></div>
+        </div>
+
+        <button type="button" class="sound-btn" ng-click="playCurrentSound()">
+          🔊 Play Sound
+        </button>
+
+        <div class="options-grid">
+          <button type="button"
+                  class="option-card animate__animated"
+                  ng-repeat="opt in currentQuestion.options track by opt.idx"
+                  ng-click="chooseOption(opt)"
+                  ng-class="{
+                    disabled: answered,
+                    correct: answered && opt.idx === currentQuestion.target.idx,
+                    wrong: answered && selectedOptionIdx === opt.idx && opt.idx !== currentQuestion.target.idx,
+                    animate__tada: answered && isCorrect && opt.idx === currentQuestion.target.idx,
+                    animate__shakeX: answered && !isCorrect && selectedOptionIdx === opt.idx
+                  }">
+            {{opt.c}}
+          </button>
+        </div>
+
+        <div class="feedback-bar">
+          <span class="feedback-text ok" ng-if="answered && isCorrect">
+            {{messages.correct}}
+          </span>
+          <span class="feedback-text err" ng-if="answered && !isCorrect">
+            {{messages.wrongPrefix}} {{currentQuestion.target.c}}
+          </span>
+          <button type="button"
+                  class="primary-btn"
+                  ng-if="answered"
+                  ng-click="nextQuestion()">
+            {{currentIndex + 1 < questions.length ? 'Next Question →' : 'See Score →'}}
+          </button>
+        </div>
+      </div>
+
+      <div class="panel ng-cloak" ng-if="stage === 'summary'">
+        <h2 style="margin-top:0;">Test Complete!</h2>
+        <div class="score-big">{{score}} / {{questions.length}}</div>
+        <p style="font-size:22px; font-weight:700; margin:6px 0 18px;">
+          {{summaryMessage()}}
+        </p>
+
+        <div ng-if="missedLetters.length > 0">
+          <p style="color:rgba(255,255,255,0.85); margin-bottom:8px;">
+            Tap any missed letter to hear it again:
+          </p>
+          <div class="missed-list">
+            <button type="button"
+                    class="missed-chip"
+                    ng-repeat="item in missedLetters track by item.idx"
+                    ng-click="playLetter(item.idx)">
+              {{item.c}} 🔊
+            </button>
+          </div>
+        </div>
+
+        <div class="mode-buttons">
+          <button type="button" class="primary-btn" ng-click="startTest()">
+            Play Again
+          </button>
+          <button type="button" class="mode-btn" ng-click="backToModes()">
+            Change Mode
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.ALPHABET_TEST_CONFIG = {
+      questionLimit: 10,
+      defaultChars: [
+        {c:"అ"}, {c:"ఆ"}, {c:"ఇ"}, {c:"ఈ"}, {c:"ఉ"}, {c:"ఊ"}, {c:"ఋ"}, {c:"ౠ"},
+        {c:"ఎ"}, {c:"ఏ"}, {c:"ఐ"}, {c:"ఒ"}, {c:"ఓ"}, {c:"ఔ"}, {c:"అం"}, {c:"అః"},
+        {c:"క"}, {c:"ఖ"}, {c:"గ"}, {c:"ఘ"}, {c:"ఙ"},
+        {c:"చ"}, {c:"ఛ"}, {c:"జ"}, {c:"ఝ"}, {c:"ఞ"},
+        {c:"ట"}, {c:"ఠ"}, {c:"డ"}, {c:"ఢ"}, {c:"ణ"},
+        {c:"త"}, {c:"థ"}, {c:"ద"}, {c:"ధ"}, {c:"న"},
+        {c:"ప"}, {c:"ఫ"}, {c:"బ"}, {c:"భ"}, {c:"మ"},
+        {c:"య"}, {c:"ర"}, {c:"ల"}, {c:"వ"}, {c:"శ"}, {c:"ష"}, {c:"స"}, {c:"హ"},
+        {c:"ళ"}, {c:"క్ష"}, {c:"ఱ"}
+      ],
+      modes: [
+        { id: 'all', label: 'All Letters (52)', start: 0, end: 51 },
+        { id: 'vowels', label: 'Vowels / అచ్చులు (16)', start: 0, end: 15 },
+        { id: 'consonants', label: 'Consonants / హల్లులు (36)', start: 16, end: 51 }
+      ],
+      messages: {
+        correct: 'సరియైన సమాధానం! Correct!',
+        wrongPrefix: 'తప్పు! Correct letter is',
+        perfect: 'అద్భుతం! Perfect Score!',
+        great: 'చాలా బాగుంది! Great Job!',
+        good: 'బాగుంది! Good Effort!',
+        practice: 'మళ్ళీ ప్రయత్నించండి! Keep Practicing!'
+      }
+    };
+  </script>
+  <script src="alphabet-test.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZCM5PW9N9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1ZCM5PW9N9');
+  </script>
+</body>
+</html>
