@@ -265,7 +265,8 @@ app.directive('loader', function($http, $templateCache) {
 app.controller('wordReadingCtrl', function($scope, $timeout) {
   var params = new URLSearchParams(window.location.search);
   var rawLang = params.get('lang');
-  var initialLang = WORD_DATA[rawLang] ? rawLang : 'te';
+  $scope.langLocked = !!(rawLang && WORD_DATA[rawLang]);
+  var initialLang = $scope.langLocked ? rawLang : 'te';
 
   $scope.languages = [
     { id: 'en', label: 'English' },

@@ -35,7 +35,7 @@
     <div class="wr-shell ng-cloak">
       <!-- Language, Mode & Level Selector -->
       <div class="panel">
-        <div class="control-row">
+        <div class="control-row" ng-if="!langLocked">
           <button type="button"
                   class="pill-btn"
                   ng-repeat="l in languages"
