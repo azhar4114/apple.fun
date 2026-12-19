@@ -767,3 +767,9 @@ function applySettings() {
     document.body.classList.remove("no-bg-animations");
   }
 }
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}

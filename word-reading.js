@@ -313,6 +313,25 @@ app.controller('wordReadingCtrl', function($scope, $timeout) {
   $scope.testMissed = [];
   $scope.testDone = false;
 
+  var PROGRESS_KEY = 'aforapple-quiz-progress';
+
+  function saveTestProgress(score, total) {
+    try {
+      var raw = localStorage.getItem(PROGRESS_KEY);
+      var entries = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(entries)) entries = [];
+      entries.push({
+        page: document.title,
+        lang: $scope.lang,
+        level: $scope.level,
+        score: score,
+        total: total,
+        date: new Date().toISOString()
+      });
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(entries.slice(-20)));
+    } catch (e) {}
+  }
+
   function shuffle(arr) {
     var copy = arr.slice();
     for (var i = copy.length - 1; i > 0; i--) {
@@ -478,6 +497,25 @@ app.controller('wordReadingCtrl', function($scope, $timeout) {
     $scope.testMissed = [];
     $scope.testDone = false;
 
+  var PROGRESS_KEY = 'aforapple-quiz-progress';
+
+  function saveTestProgress(score, total) {
+    try {
+      var raw = localStorage.getItem(PROGRESS_KEY);
+      var entries = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(entries)) entries = [];
+      entries.push({
+        page: document.title,
+        lang: $scope.lang,
+        level: $scope.level,
+        score: score,
+        total: total,
+        date: new Date().toISOString()
+      });
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(entries.slice(-20)));
+    } catch (e) {}
+  }
+
     if ($scope.testQuestions.length) {
       $scope.speak($scope.testQuestions[0].target.word);
     }
@@ -516,6 +554,7 @@ app.controller('wordReadingCtrl', function($scope, $timeout) {
       $scope.speak($scope.currentTestQuestion().target.word);
     } else {
       $scope.testDone = true;
+      saveTestProgress($scope.testScore, $scope.testQuestions.length);
       if ($scope.testScore === $scope.testQuestions.length && typeof confetti === 'function' && (!window.settings || settings.confettiEnabled !== false)) {
         confetti({ particleCount: 80, spread: 120, origin: { y: 0.5 } });
       }

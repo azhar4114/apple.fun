@@ -49,6 +49,40 @@ app.controller('appCtrl', function($scope) {
   $scope.missedLetters = [];
   $scope.messages = messages;
 
+  var PROGRESS_KEY = 'aforapple-quiz-progress';
+
+  function loadProgress() {
+    try {
+      var raw = localStorage.getItem(PROGRESS_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function getRecentScores() {
+    return loadProgress().filter(function(entry) {
+      return entry && entry.page === document.title;
+    }).slice(-3);
+  }
+
+  function saveProgress(score, total) {
+    try {
+      var entries = loadProgress();
+      entries.push({
+        page: document.title,
+        score: score,
+        total: total,
+        date: new Date().toISOString()
+      });
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(entries.slice(-20)));
+    } catch (e) {}
+    $scope.recentScores = getRecentScores();
+  }
+
+  $scope.recentScores = getRecentScores();
+
   function shuffle(arr) {
     var copy = arr.slice();
     for (var i = copy.length - 1; i > 0; i--) {
@@ -190,6 +224,7 @@ app.controller('appCtrl', function($scope) {
       $scope.playCurrentSound();
     } else {
       $scope.stage = 'summary';
+      saveProgress($scope.score, $scope.questions.length);
       if ($scope.score === $scope.questions.length && typeof confetti === 'function' && (!window.settings || settings.confettiEnabled !== false)) {
         confetti({ particleCount: 80, spread: 120, origin: { y: 0.5 } });
       }
@@ -229,4 +264,26 @@ app.controller('appCtrl', function($scope) {
     });
     $scope.audioReady = !!(cfg.speechLang || (aud && audTime && audTime.length));
   };
+
+  function onKeyDown(e) {
+    if ($scope.stage !== 'quiz' || !$scope.currentQuestion) return;
+    if (!$scope.answered && e.key >= '1' && e.key <= '4') {
+      var opt = $scope.currentQuestion.options[parseInt(e.key, 10) - 1];
+      if (opt) {
+        $scope.$applyAsync(function() {
+          $scope.chooseOption(opt);
+        });
+      }
+    } else if ($scope.answered && e.key === 'Enter') {
+      e.preventDefault();
+      $scope.$applyAsync(function() {
+        $scope.nextQuestion();
+      });
+    }
+  }
+
+  window.addEventListener('keydown', onKeyDown);
+  $scope.$on('$destroy', function() {
+    window.removeEventListener('keydown', onKeyDown);
+  });
 });
