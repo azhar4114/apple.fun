@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="validate.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="matra.css">
+  <title>Hindi Matras (मात्राएँ)</title>
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body ng-app="newApp">
+  <div ng-controller="appCtrl" id="controller">
+    <div class="header">
+      <h1>हिंदी मात्राएँ (बारहखड़ी)</h1>
+      <div class="header-links">
+        <a href="hindiAlpha.html">Alphabet Chart</a>
+        <a href="hindiTest.html">Take Test</a>
+        <a href="index.html">Go to Home</a>
+      </div>
+    </div>
+
+    <loader id="loader"></loader>
+
+    <div class="matra-shell ng-cloak">
+      <div class="panel">
+        <h2 class="panel-title">Select a Consonant (व्यंजन)</h2>
+        <p class="panel-sub">Tap any consonant to see its मात्राएँ (बारहखड़ी), then tap any card to hear it.</p>
+        <div class="consonant-bar">
+          <button type="button"
+                  class="cons-btn"
+                  ng-repeat="c in consonants"
+                  ng-class="{active: selectedConsonant === c}"
+                  ng-click="selectConsonant(c)">
+            {{c}}
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">{{selectedConsonant}} की बारहखड़ी</h2>
+        <div class="play-all-wrap">
+          <button type="button" class="play-all-btn" ng-click="togglePlayAll()">
+            {{playingAll ? '⏹ Stop' : '🔊 Play All'}}
+          </button>
+        </div>
+
+        <div class="matra-grid">
+          <button type="button"
+                  class="matra-card"
+                  ng-repeat="m in matras track by $index"
+                  ng-class="{active: activeIdx === $index}"
+                  ng-click="playMatra(m, $index)">
+            <span class="matra-syllable">{{combinedText(m)}}</span>
+            <span class="matra-meta">
+              <span>{{m.vowel}}</span>
+              <span ng-if="m.sign">→ {{m.displaySign || m.sign}}</span>
+            </span>
+            <span class="matra-name">{{m.name}}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.MATRA_CONFIG = {
+      speechLang: 'hi-IN',
+      consonants: [
+        "क", "ख", "ग", "घ",
+        "च", "छ", "ज", "झ",
+        "ट", "ठ", "ड", "ढ", "ण",
+        "त", "थ", "द", "ध", "न",
+        "प", "फ", "ब", "भ", "म",
+        "य", "र", "ल", "व", "श", "ष", "स", "ह",
+        "क्ष", "त्र", "ज्ञ"
+      ],
+      matras: [
+        { vowel: "अ", sign: "", displaySign: "—", name: "अ (मात्रा रहित)" },
+        { vowel: "आ", sign: "ा", name: "आ की मात्रा (aa)" },
+        { vowel: "इ", sign: "ि", name: "इ की मात्रा (i)" },
+        { vowel: "ई", sign: "ी", name: "ई की मात्रा (ee)" },
+        { vowel: "उ", sign: "ु", name: "उ की मात्रा (u)" },
+        { vowel: "ऊ", sign: "ू", name: "ऊ की मात्रा (oo)" },
+        { vowel: "ऋ", sign: "ृ", name: "ऋ की मात्रा (ri)" },
+        { vowel: "ए", sign: "े", name: "ए की मात्रा (e)" },
+        { vowel: "ऐ", sign: "ै", name: "ऐ की मात्रा (ai)" },
+        { vowel: "ओ", sign: "ो", name: "ओ की मात्रा (o)" },
+        { vowel: "औ", sign: "ौ", name: "औ की मात्रा (au)" },
+        { vowel: "अं", sign: "ं", name: "अनुस्वार (am)" },
+        { vowel: "अः", sign: "ः", name: "विसर्ग (aha)" }
+      ]
+    };
+  </script>
+  <script src="matra.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZCM5PW9N9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1ZCM5PW9N9');
+  </script>
+</body>
+</html>
