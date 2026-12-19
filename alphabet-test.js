@@ -29,7 +29,7 @@ app.controller('appCtrl', function($scope) {
   $scope.selectedMode = $scope.modes.length ? $scope.modes[0].id : 'all';
   $scope.questionLimit = cfg.questionLimit || 10;
   $scope.stage = 'start';
-  $scope.audioReady = false;
+  $scope.audioReady = !!cfg.speechLang;
   $scope.questions = [];
   $scope.currentIndex = 0;
   $scope.currentQuestion = null;
@@ -58,7 +58,8 @@ app.controller('appCtrl', function($scope) {
     })[0] || $scope.modes[0];
 
     return $scope.chars.filter(function(item) {
-      return item.idx >= mode.start && item.idx <= mode.end && audTime[item.idx] !== undefined;
+      var hasAudio = cfg.speechLang ? true : audTime[item.idx] !== undefined;
+      return item.idx >= mode.start && item.idx <= mode.end && hasAudio;
     });
   }
 
@@ -67,6 +68,16 @@ app.controller('appCtrl', function($scope) {
   };
 
   $scope.playLetter = function(ind) {
+    if (cfg.speechLang && (!aud || !audTime || audTime[ind] === undefined)) {
+      if ('speechSynthesis' in window && $scope.chars[ind]) {
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance($scope.chars[ind].c);
+        utter.lang = cfg.speechLang;
+        utter.rate = 0.8;
+        window.speechSynthesis.speak(utter);
+      }
+      return;
+    }
     if (!aud || !audTime || audTime[ind] === undefined) return;
     if (pauseTimeout) {
       clearTimeout(pauseTimeout);
@@ -201,6 +212,6 @@ app.controller('appCtrl', function($scope) {
         c: (audioItem && audioItem.c) ? audioItem.c : item.c
       };
     });
-    $scope.audioReady = !!(aud && audTime && audTime.length);
+    $scope.audioReady = !!(cfg.speechLang || (aud && audTime && audTime.length));
   };
 });

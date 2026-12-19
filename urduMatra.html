@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="validate.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="matra.css">
+  <title>Urdu Harakaat (اعراب)</title>
+  <style>
+    body {
+      font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body ng-app="newApp">
+  <div ng-controller="appCtrl" id="controller">
+    <div class="header">
+      <h1>اردو اعراب (حركات)</h1>
+      <div class="header-links">
+        <a href="urduAlpha.html">Alphabet Chart</a>
+        <a href="urduTest.html">Take Test</a>
+        <a href="index.html">Go to Home</a>
+      </div>
+    </div>
+
+    <loader id="loader"></loader>
+
+    <div class="matra-shell ng-cloak">
+      <div class="panel">
+        <h2 class="panel-title">Select a Letter (حرف)</h2>
+        <p class="panel-sub">Tap any Urdu letter to see its Harakaat (اعراب), then tap any card to hear it.</p>
+        <div class="consonant-bar" dir="rtl">
+          <button type="button"
+                  class="cons-btn"
+                  ng-repeat="c in consonants"
+                  ng-class="{active: selectedConsonant === c}"
+                  ng-click="selectConsonant(c)">
+            {{c}}
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">{{selectedConsonant}} کے اعراب</h2>
+        <div class="play-all-wrap">
+          <button type="button" class="play-all-btn" ng-click="togglePlayAll()">
+            {{playingAll ? '⏹ Stop' : '🔊 Play All'}}
+          </button>
+        </div>
+
+        <div class="matra-grid" dir="rtl">
+          <button type="button"
+                  class="matra-card"
+                  ng-repeat="m in matras track by $index"
+                  ng-class="{active: activeIdx === $index}"
+                  ng-click="playMatra(m, $index)">
+            <span class="matra-syllable">{{combinedText(m)}}</span>
+            <span class="matra-meta">
+              <span>{{m.vowel}}</span>
+              <span ng-if="m.sign">← {{m.displaySign || m.sign}}</span>
+            </span>
+            <span class="matra-name">{{m.name}}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.MATRA_CONFIG = {
+      speechLang: 'ur-PK',
+      consonants: [
+        "ب", "پ", "ت", "ٹ", "ج", "چ", "ح", "خ",
+        "د", "ڈ", "ر", "ز", "س", "ش", "ص", "ط",
+        "ع", "ف", "ق", "ک", "گ", "ل", "م", "ن", "و", "ہ", "ی"
+      ],
+      matras: [
+        { vowel: "زبر", sign: "َ", name: "Zabar (a)" },
+        { vowel: "زیر", sign: "ِ", name: "Zer (i)" },
+        { vowel: "پیش", sign: "ُ", name: "Pesh (u)" },
+        { vowel: "دو زبر", sign: "ً", name: "Do Zabar (an)" },
+        { vowel: "دو زیر", sign: "ٍ", name: "Do Zer (in)" },
+        { vowel: "دو پیش", sign: "ٌ", name: "Do Pesh (un)" },
+        { vowel: "جزم", sign: "ْ", name: "Jazm / Sukoon" },
+        { vowel: "تشدید", sign: "ّ", name: "Tashdeed (Double)" },
+        { vowel: "ا", sign: "ا", name: "Alif (aa)" },
+        { vowel: "ی", sign: "ی", name: "Ye (ee)" },
+        { vowel: "و", sign: "و", name: "Wao (oo)" }
+      ]
+    };
+  </script>
+  <script src="matra.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZCM5PW9N9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1ZCM5PW9N9');
+  </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="validate.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.0.1"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>Urdu Alphabet Chart</title>
+  <style>
+    body {
+      font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+      background-image: url('images/space1.jpeg');
+      background-size: cover;
+      background-attachment: fixed;
+    }
+
+    #alphabet {
+      grid-template-columns: repeat(auto-fit, minmax(18vh, 1fr));
+      gap: 3vh;
+      padding: 2vh 4vh;
+    }
+
+    .button {
+      padding: 2vh;
+      font-size: 7vh;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+      height: 18vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .letter-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.8vh;
+      font-weight: 600;
+      color: #ffd166;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body ng-app="newApp">
+  <div ng-controller="appCtrl" id="controller">
+    <div class="header">
+      <h1>اردو حروفِ تہجی</h1>
+      <a href="index.html">Go to Home</a>
+      <a href="urduMatra.html" style="margin-left: 10px;">Harakaat</a>
+      <a href="wordReading.html?lang=ur" style="margin-left: 10px;">Read Words</a>
+      <a href="urduTest.html" style="margin-left: 10px;">Take Test</a>
+    </div>
+
+    <div class="toggle-buttons">
+      <button type="button" class="toggle-button play active" ng-click="togglePlayAll()">
+        {{playingAll ? 'Stop' : 'Play'}}
+      </button>
+    </div>
+
+    <loader id="loader"></loader>
+
+    <div id="alphabet" dir="rtl">
+      <div class="button ng-cloak"
+           ng-repeat="item in chars track by $index"
+           ng-class="{autoplay: activeIdx === $index}"
+           ng-click="playLetter(item, $index)">
+        <div><span>{{item.c}}</span></div>
+        <div class="letter-name">{{item.name}}</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var app = angular.module("newApp", []);
+
+    app.directive('loader', function($http, $templateCache) {
+      return {
+        restrict: 'E',
+        link: function(scope, element) {
+          $http.get('loader.html', { cache: $templateCache }).then(function(response) {
+            element.html(response.data);
+          });
+        }
+      };
+    });
+
+    app.controller('appCtrl', function($scope, $timeout) {
+      var playTimer = null;
+      $scope.activeIdx = -1;
+      $scope.playingAll = false;
+
+      $scope.chars = [
+        { c: "ا", name: "Alif" }, { c: "ب", name: "Be" }, { c: "پ", name: "Pe" }, { c: "ت", name: "Te" },
+        { c: "ٹ", name: "Ṭe" }, { c: "ث", name: "Se" }, { c: "ج", name: "Jeem" }, { c: "چ", name: "Che" },
+        { c: "ح", name: "Baṛī He" }, { c: "خ", name: "Khe" }, { c: "د", name: "Daal" }, { c: "ڈ", name: "Ḍaal" },
+        { c: "ذ", name: "Zaal" }, { c: "ر", name: "Re" }, { c: "ڑ", name: "Ṛe" }, { c: "ز", name: "Ze" },
+        { c: "ژ", name: "Zhe" }, { c: "س", name: "Seen" }, { c: "ش", name: "Sheen" }, { c: "ص", name: "Suad" },
+        { c: "ض", name: "Zuad" }, { c: "ط", name: "Toe" }, { c: "ظ", name: "Zoe" }, { c: "ع", name: "Ain" },
+        { c: "غ", name: "Ghain" }, { c: "ف", name: "Fe" }, { c: "ق", name: "Qaaf" }, { c: "ک", name: "Kaaf" },
+        { c: "گ", name: "Gaaf" }, { c: "ل", name: "Laam" }, { c: "م", name: "Meem" }, { c: "ن", name: "Noon" },
+        { c: "ں", name: "Noon Ghunna" }, { c: "و", name: "Wao" }, { c: "ہ", name: "Chhoṭī He" },
+        { c: "ھ", name: "Do Chashmi He" }, { c: "ء", name: "Hamza" }, { c: "ی", name: "Chhoṭī Ye" },
+        { c: "ے", name: "Baṛī Ye" }
+      ];
+
+      function speak(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ur-PK';
+        utter.rate = 0.8;
+        window.speechSynthesis.speak(utter);
+      }
+
+      $scope.playLetter = function(item, idx) {
+        $scope.activeIdx = idx;
+        speak(item.c);
+      };
+
+      $scope.togglePlayAll = function() {
+        if ($scope.playingAll) {
+          $timeout.cancel(playTimer);
+          $scope.playingAll = false;
+          $scope.activeIdx = -1;
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          return;
+        }
+        $scope.playingAll = true;
+        var i = 0;
+        function step() {
+          if (!$scope.playingAll || i >= $scope.chars.length) {
+            $scope.playingAll = false;
+            $scope.activeIdx = -1;
+            return;
+          }
+          $scope.playLetter($scope.chars[i], i);
+          i += 1;
+          playTimer = $timeout(step, 1200);
+        }
+        step();
+      };
+
+      $scope.initiate = function() {
+        $('#loader').hide();
+      };
+
+      $timeout(function() {
+        $('#loader').hide();
+      }, 500);
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZCM5PW9N9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1ZCM5PW9N9');
+  </script>
+</body>
+</html>

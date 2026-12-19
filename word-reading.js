@@ -70,6 +70,66 @@ var WORD_DATA = {
       { word: "अम्मा", syllables: ["अ", "म्मा"], meaning: "Mother", emoji: "👩", level: 3 },
       { word: "लड्डू", syllables: ["ल", "ड्डू"], meaning: "Laddu", emoji: "🟠", level: 3 }
     ]
+  },
+  ur: {
+    label: "اردو (Urdu)",
+    speechLang: "ur-PK",
+    chartUrl: "urduAlpha.html",
+    words: [
+      // Level 1: Simple words
+      { word: "گھر", syllables: ["گھ", "ر"], meaning: "Home", emoji: "🏠", level: 1 },
+      { word: "پھل", syllables: ["پھ", "ل"], meaning: "Fruit", emoji: "🍎", level: 1 },
+      { word: "بس", syllables: ["ب", "س"], meaning: "Bus", emoji: "🚌", level: 1 },
+      { word: "نل", syllables: ["ن", "ل"], meaning: "Tap", emoji: "🚰", level: 1 },
+      { word: "قلم", syllables: ["ق", "ل", "م"], meaning: "Pen", emoji: "🖊️", level: 1 },
+      { word: "نمک", syllables: ["ن", "م", "ک"], meaning: "Salt", emoji: "🧂", level: 1 },
+
+      // Level 2: Long vowel / Matra words
+      { word: "آم", syllables: ["آ", "م"], meaning: "Mango", emoji: "🥭", level: 2 },
+      { word: "پھول", syllables: ["پھو", "ل"], meaning: "Flower", emoji: "🌸", level: 2 },
+      { word: "کیلا", syllables: ["کی", "لا"], meaning: "Banana", emoji: "🍌", level: 2 },
+      { word: "مور", syllables: ["مو", "ر"], meaning: "Peacock", emoji: "🦚", level: 2 },
+      { word: "کتاب", syllables: ["ک", "تا", "ب"], meaning: "Book", emoji: "📖", level: 2 },
+      { word: "پانی", syllables: ["پا", "نی"], meaning: "Water", emoji: "💧", level: 2 },
+
+      // Level 3: Conjunct / Tashdeed words
+      { word: "امی", syllables: ["ا", "می"], meaning: "Mother", emoji: "👩", level: 3 },
+      { word: "ابو", syllables: ["ا", "بو"], meaning: "Father", emoji: "👨", level: 3 },
+      { word: "بلی", syllables: ["ب", "لی"], meaning: "Cat", emoji: "🐱", level: 3 },
+      { word: "کتا", syllables: ["ک", "تا"], meaning: "Dog", emoji: "🐶", level: 3 },
+      { word: "بچہ", syllables: ["ب", "چہ"], meaning: "Child", emoji: "🧒", level: 3 },
+      { word: "پتہ", syllables: ["پ", "تہ"], meaning: "Leaf", emoji: "🍃", level: 3 }
+    ]
+  },
+  ar: {
+    label: "العربية (Arabic)",
+    speechLang: "ar-SA",
+    chartUrl: "arabicAlpha.html",
+    words: [
+      // Level 1: Simple 3-letter words
+      { word: "قَلَم", syllables: ["قَ", "لَ", "م"], meaning: "Pen", emoji: "🖊️", level: 1 },
+      { word: "بَيْت", syllables: ["بَ", "يْ", "ت"], meaning: "House", emoji: "🏠", level: 1 },
+      { word: "شَمْس", syllables: ["شَ", "مْ", "س"], meaning: "Sun", emoji: "☀️", level: 1 },
+      { word: "قَمَر", syllables: ["قَ", "مَ", "ر"], meaning: "Moon", emoji: "🌙", level: 1 },
+      { word: "بَحْر", syllables: ["بَ", "حْ", "ر"], meaning: "Sea", emoji: "🌊", level: 1 },
+      { word: "نَهْر", syllables: ["نَ", "هْ", "ر"], meaning: "River", emoji: "🏞️", level: 1 },
+
+      // Level 2: Long vowel / Madd words
+      { word: "كِتَاب", syllables: ["كِ", "تَا", "ب"], meaning: "Book", emoji: "📖", level: 2 },
+      { word: "مَاء", syllables: ["مَا", "ء"], meaning: "Water", emoji: "💧", level: 2 },
+      { word: "نُور", syllables: ["نُو", "ر"], meaning: "Light", emoji: "💡", level: 2 },
+      { word: "فِيل", syllables: ["فِي", "ل"], meaning: "Elephant", emoji: "🐘", level: 2 },
+      { word: "تَاج", syllables: ["تَا", "ج"], meaning: "Crown", emoji: "👑", level: 2 },
+      { word: "سَمَاء", syllables: ["سَ", "مَا", "ء"], meaning: "Sky", emoji: "🌤️", level: 2 },
+
+      // Level 3: Shadda / Combined words
+      { word: "أُمّ", syllables: ["أُ", "مّ"], meaning: "Mother", emoji: "👩", level: 3 },
+      { word: "قِطَّة", syllables: ["قِ", "طَّ", "ة"], meaning: "Cat", emoji: "🐱", level: 3 },
+      { word: "تُفَّاح", syllables: ["تُ", "فَّا", "ح"], meaning: "Apple", emoji: "🍎", level: 3 },
+      { word: "بَطَّة", syllables: ["بَ", "طَّ", "ة"], meaning: "Duck", emoji: "🦆", level: 3 },
+      { word: "سَيَّارَة", syllables: ["سَ", "يَّا", "رَ", "ة"], meaning: "Car", emoji: "🚗", level: 3 },
+      { word: "شَجَرَة", syllables: ["شَ", "جَ", "رَ", "ة"], meaning: "Tree", emoji: "🌳", level: 3 }
+    ]
   }
 };
 
@@ -88,11 +148,14 @@ app.directive('loader', function($http, $templateCache) {
 
 app.controller('wordReadingCtrl', function($scope, $timeout) {
   var params = new URLSearchParams(window.location.search);
-  var initialLang = params.get('lang') === 'hi' ? 'hi' : 'te';
+  var rawLang = params.get('lang');
+  var initialLang = WORD_DATA[rawLang] ? rawLang : 'te';
 
   $scope.languages = [
     { id: 'te', label: 'తెలుగు (Telugu)' },
-    { id: 'hi', label: 'हिंदी (Hindi)' }
+    { id: 'hi', label: 'हिंदी (Hindi)' },
+    { id: 'ur', label: 'اردو (Urdu)' },
+    { id: 'ar', label: 'العربية (Arabic)' }
   ];
   $scope.levels = [
     { id: 0, label: 'All Levels' },
@@ -144,6 +207,20 @@ app.controller('wordReadingCtrl', function($scope, $timeout) {
 
   $scope.getChartUrl = function() {
     return WORD_DATA[$scope.lang].chartUrl;
+  };
+
+  $scope.isRtl = function() {
+    return $scope.lang === 'ur' || $scope.lang === 'ar';
+  };
+
+  $scope.getTitle = function() {
+    var titles = {
+      te: 'తెలుగు పదాలు చదవడం',
+      hi: 'हिंदी शब्द पढ़ना',
+      ur: 'اردو الفاظ پڑھنا',
+      ar: 'قراءة الكلمات العربية'
+    };
+    return titles[$scope.lang] || titles.te;
   };
 
   $scope.getPool = function() {

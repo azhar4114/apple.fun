@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="validate.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.0.1"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="alphabet-test.css">
+  <title>Urdu Alphabet Test</title>
+  <style>
+    body {
+      font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body ng-app="newApp">
+  <div ng-controller="appCtrl" id="controller">
+    <div class="header">
+      <h1>اردو حروفِ تہجی امتحان</h1>
+      <div class="header-links">
+        <a href="urduAlpha.html">Alphabet Chart</a>
+        <a href="index.html">Go to Home</a>
+      </div>
+    </div>
+
+    <loader id="loader"></loader>
+
+    <div class="test-shell">
+      <div class="panel ng-cloak" ng-if="stage === 'start'">
+        <h2 style="margin-top:0;">Listen &amp; Pick the Right Letter</h2>
+        <p style="color:rgba(255,255,255,0.85); font-size:17px;">
+          Choose a letter group, listen to the sound, and tap the matching Urdu letter.
+        </p>
+
+        <div class="mode-buttons">
+          <button type="button"
+                  class="mode-btn"
+                  ng-class="{active: selectedMode === m.id}"
+                  ng-repeat="m in modes"
+                  ng-click="selectMode(m.id)">
+            {{m.label}}
+          </button>
+        </div>
+
+        <button type="button"
+                class="primary-btn"
+                ng-click="startTest()"
+                ng-disabled="!audioReady">
+          Start Test ({{questionLimit}} Questions)
+        </button>
+      </div>
+
+      <div class="panel ng-cloak" ng-if="stage === 'quiz'">
+        <div class="hud">
+          <div class="hud-pill">Question {{currentIndex + 1}} / {{questions.length}}</div>
+          <div class="hud-pill">Score: {{score}}</div>
+          <div class="hud-pill" ng-if="streak > 1">Streak: {{streak}} 🔥</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" ng-style="{width: ((currentIndex + (answered ? 1 : 0)) / questions.length * 100) + '%'}"></div>
+        </div>
+
+        <button type="button" class="sound-btn" ng-click="playCurrentSound()">
+          🔊 Play Sound
+        </button>
+
+        <div class="options-grid" dir="rtl">
+          <button type="button"
+                  class="option-card animate__animated"
+                  ng-repeat="opt in currentQuestion.options track by opt.idx"
+                  ng-click="chooseOption(opt)"
+                  ng-class="{
+                    disabled: answered,
+                    correct: answered && opt.idx === currentQuestion.target.idx,
+                    wrong: answered && selectedOptionIdx === opt.idx && opt.idx !== currentQuestion.target.idx,
+                    animate__tada: answered && isCorrect && opt.idx === currentQuestion.target.idx,
+                    animate__shakeX: answered && !isCorrect && selectedOptionIdx === opt.idx
+                  }">
+            {{opt.c}}
+          </button>
+        </div>
+
+        <div class="feedback-bar">
+          <span class="feedback-text ok" ng-if="answered && isCorrect">
+            {{messages.correct}}
+          </span>
+          <span class="feedback-text err" ng-if="answered && !isCorrect">
+            {{messages.wrongPrefix}} {{currentQuestion.target.c}}
+          </span>
+          <button type="button"
+                  class="primary-btn"
+                  ng-if="answered"
+                  ng-click="nextQuestion()">
+            {{currentIndex + 1 < questions.length ? 'Next Question →' : 'See Score →'}}
+          </button>
+        </div>
+      </div>
+
+      <div class="panel ng-cloak" ng-if="stage === 'summary'">
+        <h2 style="margin-top:0;">Test Complete!</h2>
+        <div class="score-big">{{score}} / {{questions.length}}</div>
+        <p style="font-size:22px; font-weight:700; margin:6px 0 18px;">
+          {{summaryMessage()}}
+        </p>
+
+        <div ng-if="missedLetters.length > 0">
+          <p style="color:rgba(255,255,255,0.85); margin-bottom:8px;">
+            Tap any missed letter to hear it again:
+          </p>
+          <div class="missed-list">
+            <button type="button"
+                    class="missed-chip"
+                    ng-repeat="item in missedLetters track by item.idx"
+                    ng-click="playLetter(item.idx)">
+              {{item.c}} 🔊
+            </button>
+          </div>
+        </div>
+
+        <div class="mode-buttons">
+          <button type="button" class="primary-btn" ng-click="startTest()">
+            Play Again
+          </button>
+          <button type="button" class="mode-btn" ng-click="backToModes()">
+            Change Mode
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.ALPHABET_TEST_CONFIG = {
+      speechLang: 'ur-PK',
+      questionLimit: 10,
+      defaultChars: [
+        {c:"ا"}, {c:"ب"}, {c:"پ"}, {c:"ت"}, {c:"ٹ"}, {c:"ث"},
+        {c:"ج"}, {c:"چ"}, {c:"ح"}, {c:"خ"}, {c:"د"}, {c:"ڈ"},
+        {c:"ذ"}, {c:"ر"}, {c:"ڑ"}, {c:"ز"}, {c:"ژ"}, {c:"س"},
+        {c:"ش"}, {c:"ص"}, {c:"ض"}, {c:"ط"}, {c:"ظ"}, {c:"ع"},
+        {c:"غ"}, {c:"ف"}, {c:"ق"}, {c:"ک"}, {c:"گ"}, {c:"ل"},
+        {c:"م"}, {c:"ن"}, {c:"ں"}, {c:"و"}, {c:"ہ"}, {c:"ھ"},
+        {c:"ء"}, {c:"ی"}, {c:"ے"}
+      ],
+      modes: [
+        { id: 'all', label: 'All Letters (39)', start: 0, end: 38 },
+        { id: 'part1', label: 'Alif – Sheen (19)', start: 0, end: 18 },
+        { id: 'part2', label: 'Suad – Ye (20)', start: 19, end: 38 }
+      ],
+      messages: {
+        correct: 'شاباش! Correct!',
+        wrongPrefix: 'غلط! Correct letter is',
+        perfect: 'بہترین! Perfect Score!',
+        great: 'بہت خوب! Great Job!',
+        good: 'اچھا! Good Effort!',
+        practice: 'پھر کوشش کریں! Keep Practicing!'
+      }
+    };
+  </script>
+  <script src="alphabet-test.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZCM5PW9N9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1ZCM5PW9N9');
+  </script>
+</body>
+</html>

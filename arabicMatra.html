@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="validate.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="matra.css">
+  <title>Arabic Harakaat (الحركات)</title>
+  <style>
+    body {
+      font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body ng-app="newApp">
+  <div ng-controller="appCtrl" id="controller">
+    <div class="header">
+      <h1>الحركات العربية</h1>
+      <div class="header-links">
+        <a href="arabicAlpha.html">Alphabet Chart</a>
+        <a href="arabicTest.html">Take Test</a>
+        <a href="index.html">Go to Home</a>
+      </div>
+    </div>
+
+    <loader id="loader"></loader>
+
+    <div class="matra-shell ng-cloak">
+      <div class="panel">
+        <h2 class="panel-title">Select a Letter (حرف)</h2>
+        <p class="panel-sub">Tap any Arabic letter to see its Harakaat (الحركات), then tap any card to hear it.</p>
+        <div class="consonant-bar" dir="rtl">
+          <button type="button"
+                  class="cons-btn"
+                  ng-repeat="c in consonants"
+                  ng-class="{active: selectedConsonant === c}"
+                  ng-click="selectConsonant(c)">
+            {{c}}
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">حركات {{selectedConsonant}}</h2>
+        <div class="play-all-wrap">
+          <button type="button" class="play-all-btn" ng-click="togglePlayAll()">
+            {{playingAll ? '⏹ Stop' : '🔊 Play All'}}
+          </button>
+        </div>
+
+        <div class="matra-grid" dir="rtl">
+          <button type="button"
+                  class="matra-card"
+                  ng-repeat="m in matras track by $index"
+                  ng-class="{active: activeIdx === $index}"
+                  ng-click="playMatra(m, $index)">
+            <span class="matra-syllable">{{combinedText(m)}}</span>
+            <span class="matra-meta">
+              <span>{{m.vowel}}</span>
+              <span ng-if="m.sign">← {{m.displaySign || m.sign}}</span>
+            </span>
+            <span class="matra-name">{{m.name}}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.MATRA_CONFIG = {
+      speechLang: 'ar-SA',
+      consonants: [
+        "ب", "ت", "ث", "ج", "ح", "خ",
+        "د", "ذ", "ر", "ز", "س", "ش",
+        "ص", "ض", "ط", "ظ", "ع", "غ",
+        "ف", "ق", "ك", "ل", "م", "ن", "ه", "و", "ي"
+      ],
+      matras: [
+        { vowel: "فتحة", sign: "َ", name: "Fatha (a)" },
+        { vowel: "كسرة", sign: "ِ", name: "Kasra (i)" },
+        { vowel: "ضمة", sign: "ُ", name: "Damma (u)" },
+        { vowel: "فتحتان", sign: "ً", name: "Fathatan (an)" },
+        { vowel: "كسرتان", sign: "ٍ", name: "Kasratan (in)" },
+        { vowel: "ضمتان", sign: "ٌ", name: "Dammatan (un)" },
+        { vowel: "سكون", sign: "ْ", name: "Sukoon" },
+        { vowel: "شدة", sign: "ّ", name: "Shadda (Double)" },
+        { vowel: "مد بالألف", sign: "ا", name: "Alif Madd (aa)" },
+        { vowel: "مد بالياء", sign: "ي", name: "Ya Madd (ee)" },
+        { vowel: "مد بالواو", sign: "و", name: "Waw Madd (oo)" }
+      ]
+    };
+  </script>
+  <script src="matra.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZCM5PW9N9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1ZCM5PW9N9');
+  </script>
+</body>
+</html>
