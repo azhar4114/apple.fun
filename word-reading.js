@@ -1,0 +1,357 @@
+var WORD_DATA = {
+  te: {
+    label: "తెలుగు (Telugu)",
+    speechLang: "te-IN",
+    chartUrl: "teluguAlpha.html",
+    words: [
+      // Level 1: Simple words (no matras)
+      { word: "కల", syllables: ["క", "ల"], meaning: "Dream", emoji: "💭", level: 1 },
+      { word: "వన", syllables: ["వ", "న"], meaning: "Forest", emoji: "🌲", level: 1 },
+      { word: "గద", syllables: ["గ", "ద"], meaning: "Mace / Room", emoji: "🏠", level: 1 },
+      { word: "పలక", syllables: ["ప", "ల", "క"], meaning: "Slate", emoji: "📝", level: 1 },
+      { word: "నడక", syllables: ["న", "డ", "క"], meaning: "Walk", emoji: "🚶", level: 1 },
+      { word: "కలం", syllables: ["క", "లం"], meaning: "Pen", emoji: "🖊️", level: 1 },
+      { word: "పడవ", syllables: ["ప", "డ", "వ"], meaning: "Boat", emoji: "⛵", level: 1 },
+      { word: "అరక", syllables: ["అ", "ర", "క"], meaning: "Plough", emoji: "🌾", level: 1 },
+
+      // Level 2: Matra words
+      { word: "కాకి", syllables: ["కా", "కి"], meaning: "Crow", emoji: "🐦", level: 2 },
+      { word: "పాలు", syllables: ["పా", "లు"], meaning: "Milk", emoji: "🥛", level: 2 },
+      { word: "పూలు", syllables: ["పూ", "లు"], meaning: "Flowers", emoji: "🌸", level: 2 },
+      { word: "కోతి", syllables: ["కో", "తి"], meaning: "Monkey", emoji: "🐒", level: 2 },
+      { word: "చేయి", syllables: ["చే", "యి"], meaning: "Hand", emoji: "✋", level: 2 },
+      { word: "రాజు", syllables: ["రా", "జు"], meaning: "King", emoji: "👑", level: 2 },
+      { word: "తాత", syllables: ["తా", "త"], meaning: "Grandfather", emoji: "👴", level: 2 },
+      { word: "నీరు", syllables: ["నీ", "రు"], meaning: "Water", emoji: "💧", level: 2 },
+
+      // Level 3: Ottulu / Conjunct words
+      { word: "అమ్మ", syllables: ["అ", "మ్మ"], meaning: "Mother", emoji: "👩", level: 3 },
+      { word: "నాన్న", syllables: ["నా", "న్న"], meaning: "Father", emoji: "👨", level: 3 },
+      { word: "అక్క", syllables: ["అ", "క్క"], meaning: "Elder Sister", emoji: "👧", level: 3 },
+      { word: "చెట్టు", syllables: ["చె", "ట్టు"], meaning: "Tree", emoji: "🌳", level: 3 },
+      { word: "పిల్లి", syllables: ["పి", "ల్లి"], meaning: "Cat", emoji: "🐱", level: 3 },
+      { word: "మొగ్గ", syllables: ["మొ", "గ్గ"], meaning: "Bud", emoji: "🌷", level: 3 },
+      { word: "బస్సు", syllables: ["బ", "స్సు"], meaning: "Bus", emoji: "🚌", level: 3 },
+      { word: "కళ్ళు", syllables: ["క", "ళ్ళు"], meaning: "Eyes", emoji: "👀", level: 3 }
+    ]
+  },
+  hi: {
+    label: "हिंदी (Hindi)",
+    speechLang: "hi-IN",
+    chartUrl: "hindiAlpha.html",
+    words: [
+      // Level 1: Simple words (no matras)
+      { word: "घर", syllables: ["घ", "र"], meaning: "Home", emoji: "🏠", level: 1 },
+      { word: "फल", syllables: ["फ", "ल"], meaning: "Fruit", emoji: "🍎", level: 1 },
+      { word: "नल", syllables: ["न", "ल"], meaning: "Tap", emoji: "🚰", level: 1 },
+      { word: "बस", syllables: ["ब", "स"], meaning: "Bus", emoji: "🚌", level: 1 },
+      { word: "कमल", syllables: ["क", "म", "ल"], meaning: "Lotus", emoji: "🪷", level: 1 },
+      { word: "मटर", syllables: ["म", "ट", "र"], meaning: "Peas", emoji: "🫛", level: 1 },
+      { word: "सड़क", syllables: ["स", "ड़", "क"], meaning: "Road", emoji: "🛣️", level: 1 },
+      { word: "नमक", syllables: ["न", "म", "क"], meaning: "Salt", emoji: "🧂", level: 1 },
+
+      // Level 2: Matra words
+      { word: "आम", syllables: ["आ", "म"], meaning: "Mango", emoji: "🥭", level: 2 },
+      { word: "फूल", syllables: ["फू", "ल"], meaning: "Flower", emoji: "🌸", level: 2 },
+      { word: "केला", syllables: ["के", "ला"], meaning: "Banana", emoji: "🍌", level: 2 },
+      { word: "मोर", syllables: ["मो", "र"], meaning: "Peacock", emoji: "🦚", level: 2 },
+      { word: "किताब", syllables: ["कि", "ता", "ब"], meaning: "Book", emoji: "📖", level: 2 },
+      { word: "तारा", syllables: ["ता", "रा"], meaning: "Star", emoji: "⭐", level: 2 },
+      { word: "पानी", syllables: ["पा", "नी"], meaning: "Water", emoji: "💧", level: 2 },
+      { word: "गाय", syllables: ["गा", "य"], meaning: "Cow", emoji: "🐄", level: 2 },
+
+      // Level 3: Conjunct words
+      { word: "बच्चा", syllables: ["ब", "च्चा"], meaning: "Child", emoji: "🧒", level: 3 },
+      { word: "बिल्ली", syllables: ["बि", "ल्ली"], meaning: "Cat", emoji: "🐱", level: 3 },
+      { word: "कुत्ता", syllables: ["कु", "त्ता"], meaning: "Dog", emoji: "🐶", level: 3 },
+      { word: "चिट्ठी", syllables: ["चि", "ट्ठी"], meaning: "Letter", emoji: "✉️", level: 3 },
+      { word: "मित्र", syllables: ["मि", "त्र"], meaning: "Friend", emoji: "🤝", level: 3 },
+      { word: "पत्ता", syllables: ["प", "त्ता"], meaning: "Leaf", emoji: "🍃", level: 3 },
+      { word: "अम्मा", syllables: ["अ", "म्मा"], meaning: "Mother", emoji: "👩", level: 3 },
+      { word: "लड्डू", syllables: ["ल", "ड्डू"], meaning: "Laddu", emoji: "🟠", level: 3 }
+    ]
+  }
+};
+
+var app = angular.module("newApp", []);
+
+app.directive('loader', function($http, $templateCache) {
+  return {
+    restrict: 'E',
+    link: function(scope, element) {
+      $http.get('loader.html', { cache: $templateCache }).then(function(response) {
+        element.html(response.data);
+      });
+    }
+  };
+});
+
+app.controller('wordReadingCtrl', function($scope, $timeout) {
+  var params = new URLSearchParams(window.location.search);
+  var initialLang = params.get('lang') === 'hi' ? 'hi' : 'te';
+
+  $scope.languages = [
+    { id: 'te', label: 'తెలుగు (Telugu)' },
+    { id: 'hi', label: 'हिंदी (Hindi)' }
+  ];
+  $scope.levels = [
+    { id: 0, label: 'All Levels' },
+    { id: 1, label: 'Level 1: Simple' },
+    { id: 2, label: 'Level 2: Matras' },
+    { id: 3, label: 'Level 3: Conjuncts' }
+  ];
+  $scope.modes = [
+    { id: 'learn', label: '📖 Learn' },
+    { id: 'practise', label: '🧩 Practise' },
+    { id: 'test', label: '🎯 Test' }
+  ];
+
+  $scope.lang = initialLang;
+  $scope.level = 0;
+  $scope.mode = 'learn';
+
+  // Learn state
+  $scope.learnIdx = 0;
+
+  // Practise state
+  $scope.practiseIdx = 0;
+  $scope.practiseTiles = [];
+  $scope.placedTiles = [];
+  $scope.practiseStatus = '';
+  $scope.hideTargetWord = false;
+
+  // Test state
+  $scope.testQuestions = [];
+  $scope.testIdx = 0;
+  $scope.testScore = 0;
+  $scope.testStreak = 0;
+  $scope.testAnswered = false;
+  $scope.testCorrect = false;
+  $scope.testSelectedWord = '';
+  $scope.testMissed = [];
+  $scope.testDone = false;
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  $scope.getChartUrl = function() {
+    return WORD_DATA[$scope.lang].chartUrl;
+  };
+
+  $scope.getPool = function() {
+    var all = WORD_DATA[$scope.lang].words;
+    if ($scope.level === 0) return all;
+    return all.filter(function(w) { return w.level === $scope.level; });
+  };
+
+  $scope.speak = function(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    window.speechSynthesis.cancel();
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = WORD_DATA[$scope.lang].speechLang;
+    utter.rate = 0.82;
+    window.speechSynthesis.speak(utter);
+  };
+
+  // --- Learn ---
+  $scope.currentLearnWord = function() {
+    var pool = $scope.getPool();
+    return pool[$scope.learnIdx] || pool[0];
+  };
+
+  $scope.selectLearnWord = function(idx) {
+    $scope.learnIdx = idx;
+    $scope.speak($scope.currentLearnWord().word);
+  };
+
+  $scope.prevLearn = function() {
+    var pool = $scope.getPool();
+    $scope.learnIdx = ($scope.learnIdx - 1 + pool.length) % pool.length;
+    $scope.speak($scope.currentLearnWord().word);
+  };
+
+  $scope.nextLearn = function() {
+    var pool = $scope.getPool();
+    $scope.learnIdx = ($scope.learnIdx + 1) % pool.length;
+    $scope.speak($scope.currentLearnWord().word);
+  };
+
+  // --- Practise ---
+  $scope.currentPractiseWord = function() {
+    var pool = $scope.getPool();
+    return pool[$scope.practiseIdx] || pool[0];
+  };
+
+  $scope.setupPractiseRound = function() {
+    var pool = $scope.getPool();
+    var target = $scope.currentPractiseWord();
+    var distractorSyllables = [];
+
+    pool.forEach(function(w) {
+      if (w.word !== target.word) {
+        w.syllables.forEach(function(s) {
+          if (target.syllables.indexOf(s) === -1 && distractorSyllables.indexOf(s) === -1) {
+            distractorSyllables.push(s);
+          }
+        });
+      }
+    });
+
+    var extras = shuffle(distractorSyllables).slice(0, 2);
+    var combined = target.syllables.concat(extras);
+    $scope.practiseTiles = shuffle(combined).map(function(s, i) {
+      return { id: i, text: s, used: false };
+    });
+    $scope.placedTiles = [];
+    $scope.practiseStatus = '';
+  };
+
+  $scope.pickTile = function(tile) {
+    if (tile.used || $scope.practiseStatus === 'correct') return;
+    tile.used = true;
+    $scope.placedTiles.push(tile);
+    $scope.practiseStatus = '';
+    $scope.speak(tile.text);
+  };
+
+  $scope.removePlacedTile = function(tile, idx) {
+    if ($scope.practiseStatus === 'correct') return;
+    tile.used = false;
+    $scope.placedTiles.splice(idx, 1);
+    $scope.practiseStatus = '';
+  };
+
+  $scope.checkPractise = function() {
+    var target = $scope.currentPractiseWord();
+    var built = $scope.placedTiles.map(function(t) { return t.text; }).join('');
+    if (built === target.syllables.join('')) {
+      $scope.practiseStatus = 'correct';
+      $scope.speak(target.word);
+      if (typeof confetti === 'function' && (!window.settings || settings.confettiEnabled !== false)) {
+        confetti({ particleCount: 35, spread: 80, origin: { y: 0.6 } });
+      }
+    } else {
+      $scope.practiseStatus = 'wrong';
+    }
+  };
+
+  $scope.nextPractise = function() {
+    var pool = $scope.getPool();
+    $scope.practiseIdx = ($scope.practiseIdx + 1) % pool.length;
+    $scope.setupPractiseRound();
+    $scope.speak($scope.currentPractiseWord().word);
+  };
+
+  // --- Test ---
+  $scope.startTest = function() {
+    var pool = $scope.getPool();
+    var count = Math.min(10, pool.length);
+    var targets = shuffle(pool).slice(0, count);
+
+    $scope.testQuestions = targets.map(function(target) {
+      var distractors = shuffle(pool.filter(function(w) {
+        return w.word !== target.word;
+      })).slice(0, 3);
+      return {
+        target: target,
+        options: shuffle([target].concat(distractors))
+      };
+    });
+
+    $scope.testIdx = 0;
+    $scope.testScore = 0;
+    $scope.testStreak = 0;
+    $scope.testAnswered = false;
+    $scope.testCorrect = false;
+    $scope.testSelectedWord = '';
+    $scope.testMissed = [];
+    $scope.testDone = false;
+
+    if ($scope.testQuestions.length) {
+      $scope.speak($scope.testQuestions[0].target.word);
+    }
+  };
+
+  $scope.currentTestQuestion = function() {
+    return $scope.testQuestions[$scope.testIdx];
+  };
+
+  $scope.chooseTestOption = function(opt) {
+    if ($scope.testAnswered) return;
+    var q = $scope.currentTestQuestion();
+    $scope.testAnswered = true;
+    $scope.testSelectedWord = opt.word;
+
+    if (opt.word === q.target.word) {
+      $scope.testCorrect = true;
+      $scope.testScore += 1;
+      $scope.testStreak += 1;
+      if (typeof confetti === 'function' && (!window.settings || settings.confettiEnabled !== false)) {
+        confetti({ particleCount: 35, spread: 80, origin: { y: 0.6 } });
+      }
+    } else {
+      $scope.testCorrect = false;
+      $scope.testStreak = 0;
+      $scope.testMissed.push(q.target);
+    }
+  };
+
+  $scope.nextTestQuestion = function() {
+    if ($scope.testIdx + 1 < $scope.testQuestions.length) {
+      $scope.testIdx += 1;
+      $scope.testAnswered = false;
+      $scope.testCorrect = false;
+      $scope.testSelectedWord = '';
+      $scope.speak($scope.currentTestQuestion().target.word);
+    } else {
+      $scope.testDone = true;
+      if ($scope.testScore === $scope.testQuestions.length && typeof confetti === 'function' && (!window.settings || settings.confettiEnabled !== false)) {
+        confetti({ particleCount: 80, spread: 120, origin: { y: 0.5 } });
+      }
+    }
+  };
+
+  // --- Switching ---
+  function refreshCurrentMode() {
+    $scope.learnIdx = 0;
+    $scope.practiseIdx = 0;
+    if ($scope.mode === 'practise') {
+      $scope.setupPractiseRound();
+    } else if ($scope.mode === 'test') {
+      $scope.startTest();
+    }
+  }
+
+  $scope.setLang = function(langId) {
+    $scope.lang = langId;
+    refreshCurrentMode();
+  };
+
+  $scope.setLevel = function(lvlId) {
+    $scope.level = lvlId;
+    refreshCurrentMode();
+  };
+
+  $scope.setMode = function(modeId) {
+    $scope.mode = modeId;
+    refreshCurrentMode();
+  };
+
+  $scope.initiate = function() {
+    $('#loader').hide();
+  };
+
+  $timeout(function() {
+    $('#loader').hide();
+  }, 500);
+
+  refreshCurrentMode();
+});

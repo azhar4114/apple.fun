@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="validate.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.0.1"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&family=Noto+Sans+Telugu:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="word-reading.css">
+  <title>Word Reading — Telugu &amp; Hindi</title>
+  <style>
+    body {
+      font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body ng-app="newApp">
+  <div ng-controller="wordReadingCtrl" id="controller">
+    <div class="header">
+      <h1>{{lang === 'te' ? 'తెలుగు పదాలు చదవడం' : 'हिंदी शब्द पढ़ना'}}</h1>
+      <div class="header-links">
+        <a ng-href="{{getChartUrl()}}">Alphabet Chart</a>
+        <a href="index.html">Go to Home</a>
+      </div>
+    </div>
+
+    <loader id="loader"></loader>
+
+    <div class="wr-shell ng-cloak">
+      <!-- Language, Mode & Level Selector -->
+      <div class="panel">
+        <div class="control-row">
+          <button type="button"
+                  class="pill-btn"
+                  ng-repeat="l in languages"
+                  ng-class="{active: lang === l.id}"
+                  ng-click="setLang(l.id)">
+            {{l.label}}
+          </button>
+        </div>
+
+        <div class="control-row">
+          <button type="button"
+                  class="pill-btn"
+                  ng-repeat="m in modes"
+                  ng-class="{'mode-active': mode === m.id}"
+                  ng-click="setMode(m.id)">
+            {{m.label}}
+          </button>
+        </div>
+
+        <div class="control-row">
+          <button type="button"
+                  class="pill-btn"
+                  ng-repeat="lv in levels"
+                  ng-class="{active: level === lv.id}"
+                  ng-click="setLevel(lv.id)">
+            {{lv.label}}
+          </button>
+        </div>
+      </div>
+
+      <!-- LEARN MODE -->
+      <div class="panel" ng-if="mode === 'learn'">
+        <div class="word-emoji">{{currentLearnWord().emoji}}</div>
+        <div class="word-big">{{currentLearnWord().word}}</div>
+        <div class="word-meaning">{{currentLearnWord().meaning}}</div>
+
+        <p style="color:rgba(255,255,255,0.8); margin:0 0 8px;">
+          Tap each syllable to hear it, then tap <strong>Read Word</strong>:
+        </p>
+
+        <div class="syllable-row">
+          <span ng-repeat="s in currentLearnWord().syllables track by $index" style="display:inline-flex; align-items:center; gap:10px;">
+            <button type="button" class="syllable-chip" ng-click="speak(s)">
+              {{s}}
+            </button>
+            <span class="plus-sign" ng-if="!$last">+</span>
+          </span>
+        </div>
+
+        <div class="control-row" style="margin-top:16px;">
+          <button type="button" class="pill-btn" ng-click="prevLearn()">← Previous</button>
+          <button type="button" class="sound-btn" ng-click="speak(currentLearnWord().word)">
+            🔊 Read Word
+          </button>
+          <button type="button" class="pill-btn" ng-click="nextLearn()">Next →</button>
+        </div>
+
+        <div class="word-list-mini">
+          <button type="button"
+                  class="mini-word-chip"
+                  ng-repeat="w in getPool() track by $index"
+                  ng-class="{active: learnIdx === $index}"
+                  ng-click="selectLearnWord($index)">
+            {{w.word}}
+          </button>
+        </div>
+      </div>
+
+      <!-- PRACTISE MODE -->
+      <div class="panel" ng-if="mode === 'practise'">
+        <div class="word-emoji">{{currentPractiseWord().emoji}}</div>
+        <div class="word-meaning">{{currentPractiseWord().meaning}}</div>
+        <div class="word-big" ng-if="!hideTargetWord">{{currentPractiseWord().word}}</div>
+
+        <div class="control-row" style="margin-bottom:14px;">
+          <button type="button" class="sound-btn" ng-click="speak(currentPractiseWord().word)">
+            🔊 Hear Word
+          </button>
+          <button type="button"
+                  class="pill-btn"
+                  ng-class="{active: hideTargetWord}"
+                  ng-click="hideTargetWord = !hideTargetWord">
+            {{hideTargetWord ? 'Show Word Hint' : 'Hide Word (Audio Only)'}}
+          </button>
+        </div>
+
+        <p style="color:rgba(255,255,255,0.82); margin:0 0 6px;">
+          Tap syllables in order to build the word (tap a placed tile to remove it):
+        </p>
+
+        <div class="build-box">
+          <span ng-if="placedTiles.length === 0" style="color:rgba(255,255,255,0.5);">
+            Your word will appear here...
+          </span>
+          <button type="button"
+                  class="syllable-chip placed"
+                  ng-repeat="t in placedTiles track by $index"
+                  ng-click="removePlacedTile(t, $index)">
+            {{t.text}}
+          </button>
+        </div>
+
+        <div class="syllable-row">
+          <button type="button"
+                  class="syllable-chip"
+                  ng-repeat="tile in practiseTiles track by tile.id"
+                  ng-class="{used: tile.used}"
+                  ng-click="pickTile(tile)">
+            {{tile.text}}
+          </button>
+        </div>
+
+        <div class="control-row" style="margin-top:16px;">
+          <button type="button" class="pill-btn" ng-click="setupPractiseRound()">Reset</button>
+          <button type="button"
+                  class="primary-btn"
+                  ng-click="checkPractise()"
+                  ng-disabled="placedTiles.length === 0 || practiseStatus === 'correct'">
+            Check Answer
+          </button>
+          <button type="button"
+                  class="primary-btn"
+                  ng-if="practiseStatus === 'correct'"
+                  ng-click="nextPractise()">
+            Next Word →
+          </button>
+        </div>
+
+        <div style="margin-top:14px;">
+          <span class="feedback-ok" ng-if="practiseStatus === 'correct'">
+            Great job! {{currentPractiseWord().word}}
+          </span>
+          <span class="feedback-err" ng-if="practiseStatus === 'wrong'">
+            Not quite — try rearranging the syllables!
+          </span>
+        </div>
+      </div>
+
+      <!-- TEST MODE -->
+      <div class="panel" ng-if="mode === 'test' && !testDone">
+        <div class="hud">
+          <div class="hud-pill">Question {{testIdx + 1}} / {{testQuestions.length}}</div>
+          <div class="hud-pill">Score: {{testScore}}</div>
+          <div class="hud-pill" ng-if="testStreak > 1">Streak: {{testStreak}} 🔥</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" ng-style="{width: ((testIdx + (testAnswered ? 1 : 0)) / testQuestions.length * 100) + '%'}"></div>
+        </div>
+
+        <p style="color:rgba(255,255,255,0.85); margin-top:0;">
+          Listen and tap the matching word:
+        </p>
+
+        <button type="button" class="sound-btn" ng-click="speak(currentTestQuestion().target.word)">
+          🔊 Play Word
+        </button>
+
+        <div class="options-grid">
+          <button type="button"
+                  class="option-card animate__animated"
+                  ng-repeat="opt in currentTestQuestion().options track by opt.word"
+                  ng-click="chooseTestOption(opt)"
+                  ng-class="{
+                    disabled: testAnswered,
+                    correct: testAnswered && opt.word === currentTestQuestion().target.word,
+                    wrong: testAnswered && testSelectedWord === opt.word && opt.word !== currentTestQuestion().target.word,
+                    animate__tada: testAnswered && testCorrect && opt.word === currentTestQuestion().target.word,
+                    animate__shakeX: testAnswered && !testCorrect && testSelectedWord === opt.word
+                  }">
+            {{opt.word}}
+          </button>
+        </div>
+
+        <div class="control-row" style="margin-top:20px;" ng-if="testAnswered">
+          <span class="feedback-ok" ng-if="testCorrect">
+            Correct! ({{currentTestQuestion().target.meaning}})
+          </span>
+          <span class="feedback-err" ng-if="!testCorrect">
+            Correct word: {{currentTestQuestion().target.word}} ({{currentTestQuestion().target.meaning}})
+          </span>
+          <button type="button" class="primary-btn" ng-click="nextTestQuestion()">
+            {{testIdx + 1 < testQuestions.length ? 'Next Word →' : 'See Score →'}}
+          </button>
+        </div>
+      </div>
+
+      <!-- TEST SUMMARY -->
+      <div class="panel" ng-if="mode === 'test' && testDone">
+        <h2 style="margin-top:0;">Word Test Complete!</h2>
+        <div class="score-big">{{testScore}} / {{testQuestions.length}}</div>
+
+        <div ng-if="testMissed.length > 0">
+          <p style="color:rgba(255,255,255,0.85);">Tap any missed word to hear it again:</p>
+          <div class="word-list-mini" style="margin-bottom:20px;">
+            <button type="button"
+                    class="mini-word-chip"
+                    ng-repeat="item in testMissed track by $index"
+                    ng-click="speak(item.word)">
+              {{item.word}} ({{item.meaning}}) 🔊
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="primary-btn" ng-click="startTest()">
+          Play Test Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="word-reading.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZCM5PW9N9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1ZCM5PW9N9');
+  </script>
+</body>
+</html>
