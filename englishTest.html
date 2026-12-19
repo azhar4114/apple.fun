@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    var ENGLISH_AUD_TIME = [
+      {s:0.20,e:0.69}, {s:0.83,e:1.33}, {s:1.41,e:2.03}, {s:2.12,e:2.66}, {s:2.74,e:3.26},
+      {s:3.36,e:3.91}, {s:4.05,e:4.65}, {s:4.70,e:5.35}, {s:5.49,e:6.09}, {s:6.23,e:6.78},
+      {s:6.96,e:7.48}, {s:7.60,e:8.11}, {s:8.22,e:8.78}, {s:8.83,e:9.39}, {s:9.44,e:10.02},
+      {s:10.13,e:10.68}, {s:10.79,e:11.41}, {s:11.52,e:12.06}, {s:12.19,e:12.78}, {s:12.90,e:13.45},
+      {s:13.59,e:14.20}, {s:14.33,e:14.82}, {s:14.98,e:15.69}, {s:15.76,e:16.38}, {s:16.54,e:17.10},
+      {s:17.22,e:17.77}
+    ];
+    window.AFORAPPLE_SAMPLE_DATA = {
+      aud: "alpha.m4a",
+      audTime: ENGLISH_AUD_TIME
+    };
+  </script>
+  <script src="validate.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.0.1"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="alphabet-test.css">
+  <title>English Alphabet Test</title>
+</head>
+<body ng-app="newApp">
+  <div ng-controller="appCtrl" id="controller">
+    <div class="header">
+      <h1>English Alphabet Test</h1>
+      <div class="header-links">
+        <a href="Alphabet.html">Alphabet Chart</a>
+        <a href="wordReading.html?lang=en">Read Words</a>
+        <a href="index.html">Go to Home</a>
+      </div>
+    </div>
+
+    <loader id="loader"></loader>
+
+    <div class="test-shell">
+      <div class="panel ng-cloak" ng-if="stage === 'start'">
+        <h2 style="margin-top:0;">Listen &amp; Pick the Right Letter</h2>
+        <p style="color:rgba(255,255,255,0.85); font-size:17px;">
+          Choose a letter group, listen to the sound, and tap the matching English letter.
+        </p>
+
+        <div class="mode-buttons">
+          <button type="button"
+                  class="mode-btn"
+                  ng-class="{active: selectedMode === m.id}"
+                  ng-repeat="m in modes"
+                  ng-click="selectMode(m.id)">
+            {{m.label}}
+          </button>
+        </div>
+
+        <button type="button"
+                class="primary-btn"
+                ng-click="startTest()"
+                ng-disabled="!audioReady">
+          Start Test ({{questionLimit}} Questions)
+        </button>
+      </div>
+
+      <div class="panel ng-cloak" ng-if="stage === 'quiz'">
+        <div class="hud">
+          <div class="hud-pill">Question {{currentIndex + 1}} / {{questions.length}}</div>
+          <div class="hud-pill">Score: {{score}}</div>
+          <div class="hud-pill" ng-if="streak > 1">Streak: {{streak}} 🔥</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" ng-style="{width: ((currentIndex + (answered ? 1 : 0)) / questions.length * 100) + '%'}"></div>
+        </div>
+
+        <button type="button" class="sound-btn" ng-click="playCurrentSound()">
+          🔊 Play Sound
+        </button>
+
+        <div class="options-grid">
+          <button type="button"
+                  class="option-card animate__animated"
+                  ng-repeat="opt in currentQuestion.options track by opt.idx"
+                  ng-click="chooseOption(opt)"
+                  ng-class="{
+                    disabled: answered,
+                    correct: answered && opt.idx === currentQuestion.target.idx,
+                    wrong: answered && selectedOptionIdx === opt.idx && opt.idx !== currentQuestion.target.idx,
+                    animate__tada: answered && isCorrect && opt.idx === currentQuestion.target.idx,
+                    animate__shakeX: answered && !isCorrect && selectedOptionIdx === opt.idx
+                  }">
+            {{opt.c}}
+          </button>
+        </div>
+
+        <div class="feedback-bar">
+          <span class="feedback-text ok" ng-if="answered && isCorrect">
+            {{messages.correct}}
+          </span>
+          <span class="feedback-text err" ng-if="answered && !isCorrect">
+            {{messages.wrongPrefix}} {{currentQuestion.target.c}}
+          </span>
+          <button type="button"
+                  class="primary-btn"
+                  ng-if="answered"
+                  ng-click="nextQuestion()">
+            {{currentIndex + 1 < questions.length ? 'Next Question →' : 'See Score →'}}
+          </button>
+        </div>
+      </div>
+
+      <div class="panel ng-cloak" ng-if="stage === 'summary'">
+        <h2 style="margin-top:0;">Test Complete!</h2>
+        <div class="score-big">{{score}} / {{questions.length}}</div>
+        <p style="font-size:22px; font-weight:700; margin:6px 0 18px;">
+          {{summaryMessage()}}
+        </p>
+
+        <div ng-if="missedLetters.length > 0">
+          <p style="color:rgba(255,255,255,0.85); margin-bottom:8px;">
+            Tap any missed letter to hear it again:
+          </p>
+          <div class="missed-list">
+            <button type="button"
+                    class="missed-chip"
+                    ng-repeat="item in missedLetters track by item.idx"
+                    ng-click="playLetter(item.idx)">
+              {{item.c}} 🔊
+            </button>
+          </div>
+        </div>
+
+        <div class="mode-buttons">
+          <button type="button" class="primary-btn" ng-click="startTest()">
+            Play Again
+          </button>
+          <button type="button" class="mode-btn" ng-click="backToModes()">
+            Change Mode
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.ALPHABET_TEST_CONFIG = {
+      aud: 'alpha.m4a',
+      audTime: ENGLISH_AUD_TIME,
+      questionLimit: 10,
+      defaultChars: [
+        {c:"A a"}, {c:"B b"}, {c:"C c"}, {c:"D d"}, {c:"E e"}, {c:"F f"},
+        {c:"G g"}, {c:"H h"}, {c:"I i"}, {c:"J j"}, {c:"K k"}, {c:"L l"},
+        {c:"M m"}, {c:"N n"}, {c:"O o"}, {c:"P p"}, {c:"Q q"}, {c:"R r"},
+        {c:"S s"}, {c:"T t"}, {c:"U u"}, {c:"V v"}, {c:"W w"}, {c:"X x"},
+        {c:"Y y"}, {c:"Z z"}
+      ],
+      modes: [
+        { id: 'all', label: 'All Letters (26)', start: 0, end: 25 },
+        { id: 'vowels', label: 'Vowels (A, E, I, O, U)', indices: [0, 4, 8, 14, 20] },
+        { id: 'consonants', label: 'Consonants (21)', indices: [1,2,3,5,6,7,9,10,11,12,13,15,16,17,18,19,21,22,23,24,25] }
+      ],
+      messages: {
+        correct: 'Awesome! Correct!',
+        wrongPrefix: 'Oops! Correct letter is',
+        perfect: 'Amazing! Perfect Score!',
+        great: 'Great Job!',
+        good: 'Good Effort!',
+        practice: 'Keep Practicing!'
+      }
+    };
+  </script>
+  <script src="alphabet-test.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZCM5PW9N9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1ZCM5PW9N9');
+  </script>
+</body>
+</html>

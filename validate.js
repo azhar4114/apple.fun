@@ -12,6 +12,7 @@ const AFORAPPLE_PUBLIC_PATHS = [
 
 const AFORAPPLE_SAMPLE_PATHS = [
   "/Alphabet.html",
+  "/englishTest.html",
   "/phonics.html",
   "/trace.html"
 ];

@@ -1,4 +1,40 @@
 var WORD_DATA = {
+  en: {
+    label: "English",
+    speechLang: "en-US",
+    chartUrl: "Alphabet.html",
+    words: [
+      // Level 1: Simple CVC words
+      { word: "cat", syllables: ["c", "at"], meaning: "Cat", emoji: "🐱", level: 1 },
+      { word: "dog", syllables: ["d", "og"], meaning: "Dog", emoji: "🐶", level: 1 },
+      { word: "sun", syllables: ["s", "un"], meaning: "Sun", emoji: "☀️", level: 1 },
+      { word: "hat", syllables: ["h", "at"], meaning: "Hat", emoji: "👒", level: 1 },
+      { word: "pen", syllables: ["p", "en"], meaning: "Pen", emoji: "🖊️", level: 1 },
+      { word: "bus", syllables: ["b", "us"], meaning: "Bus", emoji: "🚌", level: 1 },
+      { word: "cup", syllables: ["c", "up"], meaning: "Cup", emoji: "☕", level: 1 },
+      { word: "bed", syllables: ["b", "ed"], meaning: "Bed", emoji: "🛏️", level: 1 },
+
+      // Level 2: Long vowels & digraphs
+      { word: "cake", syllables: ["c", "ake"], meaning: "Cake", emoji: "🎂", level: 2 },
+      { word: "bike", syllables: ["b", "ike"], meaning: "Bike", emoji: "🚲", level: 2 },
+      { word: "boat", syllables: ["b", "oat"], meaning: "Boat", emoji: "⛵", level: 2 },
+      { word: "tree", syllables: ["tr", "ee"], meaning: "Tree", emoji: "🌳", level: 2 },
+      { word: "rain", syllables: ["r", "ain"], meaning: "Rain", emoji: "🌧️", level: 2 },
+      { word: "ship", syllables: ["sh", "ip"], meaning: "Ship", emoji: "🚢", level: 2 },
+      { word: "star", syllables: ["st", "ar"], meaning: "Star", emoji: "⭐", level: 2 },
+      { word: "book", syllables: ["b", "ook"], meaning: "Book", emoji: "📖", level: 2 },
+
+      // Level 3: Multi-syllable words
+      { word: "apple", syllables: ["ap", "ple"], meaning: "Apple", emoji: "🍎", level: 3 },
+      { word: "mango", syllables: ["man", "go"], meaning: "Mango", emoji: "🥭", level: 3 },
+      { word: "water", syllables: ["wa", "ter"], meaning: "Water", emoji: "💧", level: 3 },
+      { word: "tiger", syllables: ["ti", "ger"], meaning: "Tiger", emoji: "🐯", level: 3 },
+      { word: "happy", syllables: ["hap", "py"], meaning: "Happy", emoji: "😊", level: 3 },
+      { word: "flower", syllables: ["flow", "er"], meaning: "Flower", emoji: "🌸", level: 3 },
+      { word: "pencil", syllables: ["pen", "cil"], meaning: "Pencil", emoji: "✏️", level: 3 },
+      { word: "monkey", syllables: ["mon", "key"], meaning: "Monkey", emoji: "🐒", level: 3 }
+    ]
+  },
   te: {
     label: "తెలుగు (Telugu)",
     speechLang: "te-IN",
@@ -152,6 +188,7 @@ app.controller('wordReadingCtrl', function($scope, $timeout) {
   var initialLang = WORD_DATA[rawLang] ? rawLang : 'te';
 
   $scope.languages = [
+    { id: 'en', label: 'English' },
     { id: 'te', label: 'తెలుగు (Telugu)' },
     { id: 'hi', label: 'हिंदी (Hindi)' },
     { id: 'ur', label: 'اردو (Urdu)' },
@@ -215,6 +252,7 @@ app.controller('wordReadingCtrl', function($scope, $timeout) {
 
   $scope.getTitle = function() {
     var titles = {
+      en: 'English Word Reading',
       te: 'తెలుగు పదాలు చదవడం',
       hi: 'हिंदी शब्द पढ़ना',
       ur: 'اردو الفاظ پڑھنا',

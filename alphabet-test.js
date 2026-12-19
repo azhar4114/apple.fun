@@ -21,6 +21,14 @@ app.controller('appCtrl', function($scope) {
   var defaultChars = cfg.defaultChars || [];
   var messages = cfg.messages || {};
 
+  if (cfg.aud) {
+    aud = new Audio(cfg.aud);
+    aud.load();
+  }
+  if (cfg.audTime && cfg.audTime.length) {
+    audTime = cfg.audTime;
+  }
+
   $scope.chars = defaultChars.map(function(item, idx) {
     return { idx: idx, c: item.c };
   });
@@ -29,7 +37,7 @@ app.controller('appCtrl', function($scope) {
   $scope.selectedMode = $scope.modes.length ? $scope.modes[0].id : 'all';
   $scope.questionLimit = cfg.questionLimit || 10;
   $scope.stage = 'start';
-  $scope.audioReady = !!cfg.speechLang;
+  $scope.audioReady = !!(cfg.speechLang || (aud && audTime && audTime.length));
   $scope.questions = [];
   $scope.currentIndex = 0;
   $scope.currentQuestion = null;
@@ -59,6 +67,9 @@ app.controller('appCtrl', function($scope) {
 
     return $scope.chars.filter(function(item) {
       var hasAudio = cfg.speechLang ? true : audTime[item.idx] !== undefined;
+      if (mode.indices) {
+        return mode.indices.indexOf(item.idx) !== -1 && hasAudio;
+      }
       return item.idx >= mode.start && item.idx <= mode.end && hasAudio;
     });
   }
