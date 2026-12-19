@@ -80,12 +80,16 @@ app.controller('appCtrl', function($scope) {
 
   $scope.playLetter = function(ind) {
     if (cfg.speechLang && (!aud || !audTime || audTime[ind] === undefined)) {
-      if ('speechSynthesis' in window && $scope.chars[ind]) {
-        window.speechSynthesis.cancel();
-        var utter = new SpeechSynthesisUtterance($scope.chars[ind].c);
-        utter.lang = cfg.speechLang;
-        utter.rate = 0.8;
-        window.speechSynthesis.speak(utter);
+      if ($scope.chars[ind]) {
+        if (window.AFORAPPLE_TTS) {
+          window.AFORAPPLE_TTS.speak($scope.chars[ind].c, cfg.speechLang, 0.8);
+        } else if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          var utter = new SpeechSynthesisUtterance($scope.chars[ind].c);
+          utter.lang = cfg.speechLang;
+          utter.rate = 0.8;
+          window.speechSynthesis.speak(utter);
+        }
       }
       return;
     }

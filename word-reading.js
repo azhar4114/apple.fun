@@ -32,7 +32,25 @@ var WORD_DATA = {
       { word: "happy", syllables: ["hap", "py"], meaning: "Happy", emoji: "😊", level: 3 },
       { word: "flower", syllables: ["flow", "er"], meaning: "Flower", emoji: "🌸", level: 3 },
       { word: "pencil", syllables: ["pen", "cil"], meaning: "Pencil", emoji: "✏️", level: 3 },
-      { word: "monkey", syllables: ["mon", "key"], meaning: "Monkey", emoji: "🐒", level: 3 }
+      { word: "monkey", syllables: ["mon", "key"], meaning: "Monkey", emoji: "🐒", level: 3 },
+      { word: "garden", syllables: ["gar", "den"], meaning: "Garden", emoji: "🏡", level: 3 },
+      { word: "rabbit", syllables: ["rab", "bit"], meaning: "Rabbit", emoji: "🐰", level: 3 },
+      { word: "planet", syllables: ["plan", "et"], meaning: "Planet", emoji: "🪐", level: 3 },
+      { word: "rocket", syllables: ["rock", "et"], meaning: "Rocket", emoji: "🚀", level: 3 },
+
+      // Level 4: Complex & multi-syllable words
+      { word: "elephant", syllables: ["el", "e", "phant"], meaning: "Elephant", emoji: "🐘", level: 4 },
+      { word: "butterfly", syllables: ["but", "ter", "fly"], meaning: "Butterfly", emoji: "🦋", level: 4 },
+      { word: "umbrella", syllables: ["um", "brel", "la"], meaning: "Umbrella", emoji: "☂️", level: 4 },
+      { word: "computer", syllables: ["com", "pu", "ter"], meaning: "Computer", emoji: "💻", level: 4 },
+      { word: "hospital", syllables: ["hos", "pi", "tal"], meaning: "Hospital", emoji: "🏥", level: 4 },
+      { word: "mountain", syllables: ["moun", "tain"], meaning: "Mountain", emoji: "⛰️", level: 4 },
+      { word: "bicycle", syllables: ["bi", "cy", "cle"], meaning: "Bicycle", emoji: "🚲", level: 4 },
+      { word: "calendar", syllables: ["cal", "en", "dar"], meaning: "Calendar", emoji: "📅", level: 4 },
+      { word: "treasure", syllables: ["trea", "sure"], meaning: "Treasure", emoji: "💎", level: 4 },
+      { word: "adventure", syllables: ["ad", "ven", "ture"], meaning: "Adventure", emoji: "🧭", level: 4 },
+      { word: "strawberry", syllables: ["straw", "ber", "ry"], meaning: "Strawberry", emoji: "🍓", level: 4 },
+      { word: "watermelon", syllables: ["wa", "ter", "mel", "on"], meaning: "Watermelon", emoji: "🍉", level: 4 }
     ]
   },
   te: {
@@ -68,7 +86,13 @@ var WORD_DATA = {
       { word: "పిల్లి", syllables: ["పి", "ల్లి"], meaning: "Cat", emoji: "🐱", level: 3 },
       { word: "మొగ్గ", syllables: ["మొ", "గ్గ"], meaning: "Bud", emoji: "🌷", level: 3 },
       { word: "బస్సు", syllables: ["బ", "స్సు"], meaning: "Bus", emoji: "🚌", level: 3 },
-      { word: "కళ్ళు", syllables: ["క", "ళ్ళు"], meaning: "Eyes", emoji: "👀", level: 3 }
+      { word: "కళ్ళు", syllables: ["క", "ళ్ళు"], meaning: "Eyes", emoji: "👀", level: 3 },
+
+      // Level 4: Complex words
+      { word: "పాఠశాల", syllables: ["పా", "ఠ", "శా", "ల"], meaning: "School", emoji: "🏫", level: 4 },
+      { word: "సీతాకోకచిలుక", syllables: ["సీ", "తా", "కో", "క", "చి", "లు", "క"], meaning: "Butterfly", emoji: "🦋", level: 4 },
+      { word: "పుస్తకం", syllables: ["పు", "స్త", "కం"], meaning: "Book", emoji: "📖", level: 4 },
+      { word: "ఆకాశం", syllables: ["ఆ", "కా", "శం"], meaning: "Sky", emoji: "🌤️", level: 4 }
     ]
   },
   hi: {
@@ -104,7 +128,13 @@ var WORD_DATA = {
       { word: "मित्र", syllables: ["मि", "त्र"], meaning: "Friend", emoji: "🤝", level: 3 },
       { word: "पत्ता", syllables: ["प", "त्ता"], meaning: "Leaf", emoji: "🍃", level: 3 },
       { word: "अम्मा", syllables: ["अ", "म्मा"], meaning: "Mother", emoji: "👩", level: 3 },
-      { word: "लड्डू", syllables: ["ल", "ड्डू"], meaning: "Laddu", emoji: "🟠", level: 3 }
+      { word: "लड्डू", syllables: ["ल", "ड्डू"], meaning: "Laddu", emoji: "🟠", level: 3 },
+
+      // Level 4: Complex words
+      { word: "विद्यालय", syllables: ["वि", "द्या", "ल", "य"], meaning: "School", emoji: "🏫", level: 4 },
+      { word: "तितली", syllables: ["ति", "त", "ली"], meaning: "Butterfly", emoji: "🦋", level: 4 },
+      { word: "सूरजमुखी", syllables: ["सू", "र", "ज", "मु", "खी"], meaning: "Sunflower", emoji: "🌻", level: 4 },
+      { word: "इंद्रधनुष", syllables: ["इं", "द्र", "ध", "नु", "ष"], meaning: "Rainbow", emoji: "🌈", level: 4 }
     ]
   },
   ur: {
@@ -134,7 +164,13 @@ var WORD_DATA = {
       { word: "بلی", syllables: ["ب", "لی"], meaning: "Cat", emoji: "🐱", level: 3 },
       { word: "کتا", syllables: ["ک", "تا"], meaning: "Dog", emoji: "🐶", level: 3 },
       { word: "بچہ", syllables: ["ب", "چہ"], meaning: "Child", emoji: "🧒", level: 3 },
-      { word: "پتہ", syllables: ["پ", "تہ"], meaning: "Leaf", emoji: "🍃", level: 3 }
+      { word: "پتہ", syllables: ["پ", "تہ"], meaning: "Leaf", emoji: "🍃", level: 3 },
+
+      // Level 4: Complex words
+      { word: "اسکول", syllables: ["ا", "سکو", "ل"], meaning: "School", emoji: "🏫", level: 4 },
+      { word: "تتلی", syllables: ["ت", "ت", "لی"], meaning: "Butterfly", emoji: "🦋", level: 4 },
+      { word: "ہسپتال", syllables: ["ہ", "سپ", "تا", "ل"], meaning: "Hospital", emoji: "🏥", level: 4 },
+      { word: "آسمان", syllables: ["آ", "س", "ما", "ن"], meaning: "Sky", emoji: "🌤️", level: 4 }
     ]
   },
   ar: {
@@ -164,7 +200,13 @@ var WORD_DATA = {
       { word: "تُفَّاح", syllables: ["تُ", "فَّا", "ح"], meaning: "Apple", emoji: "🍎", level: 3 },
       { word: "بَطَّة", syllables: ["بَ", "طَّ", "ة"], meaning: "Duck", emoji: "🦆", level: 3 },
       { word: "سَيَّارَة", syllables: ["سَ", "يَّا", "رَ", "ة"], meaning: "Car", emoji: "🚗", level: 3 },
-      { word: "شَجَرَة", syllables: ["شَ", "جَ", "رَ", "ة"], meaning: "Tree", emoji: "🌳", level: 3 }
+      { word: "شَجَرَة", syllables: ["شَ", "جَ", "رَ", "ة"], meaning: "Tree", emoji: "🌳", level: 3 },
+
+      // Level 4: Complex words
+      { word: "مَدْرَسَة", syllables: ["مَ", "دْ", "رَ", "سَ", "ة"], meaning: "School", emoji: "🏫", level: 4 },
+      { word: "فَرَاشَة", syllables: ["فَ", "رَا", "شَ", "ة"], meaning: "Butterfly", emoji: "🦋", level: 4 },
+      { word: "مُسْتَشْفَى", syllables: ["مُ", "سْ", "تَ", "شْ", "فَى"], meaning: "Hospital", emoji: "🏥", level: 4 },
+      { word: "بُرْتُقَال", syllables: ["بُ", "رْ", "تُ", "قَا", "ل"], meaning: "Orange", emoji: "🍊", level: 4 }
     ]
   }
 };
@@ -198,7 +240,8 @@ app.controller('wordReadingCtrl', function($scope, $timeout) {
     { id: 0, label: 'All Levels' },
     { id: 1, label: 'Level 1: Simple' },
     { id: 2, label: 'Level 2: Matras' },
-    { id: 3, label: 'Level 3: Conjuncts' }
+    { id: 3, label: 'Level 3: Conjuncts' },
+    { id: 4, label: 'Level 4: Complex' }
   ];
   $scope.modes = [
     { id: 'learn', label: '📖 Learn' },
@@ -268,10 +311,16 @@ app.controller('wordReadingCtrl', function($scope, $timeout) {
   };
 
   $scope.speak = function(text) {
-    if (!('speechSynthesis' in window) || !text) return;
+    if (!text) return;
+    var lang = WORD_DATA[$scope.lang].speechLang;
+    if (window.AFORAPPLE_TTS) {
+      window.AFORAPPLE_TTS.speak(text, lang, 0.82);
+      return;
+    }
+    if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     var utter = new SpeechSynthesisUtterance(text);
-    utter.lang = WORD_DATA[$scope.lang].speechLang;
+    utter.lang = lang;
     utter.rate = 0.82;
     window.speechSynthesis.speak(utter);
   };

@@ -32,10 +32,15 @@ app.controller('appCtrl', function($scope, $timeout) {
   };
 
   function speakText(text) {
+    var lang = cfg.speechLang || 'en-IN';
+    if (window.AFORAPPLE_TTS) {
+      window.AFORAPPLE_TTS.speak(text, lang, 0.85);
+      return;
+    }
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     var utter = new SpeechSynthesisUtterance(text);
-    utter.lang = cfg.speechLang || 'en-IN';
+    utter.lang = lang;
     utter.rate = 0.85;
     window.speechSynthesis.speak(utter);
   }
