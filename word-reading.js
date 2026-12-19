@@ -4,7 +4,7 @@ var WORD_DATA = {
     speechLang: "en-US",
     chartUrl: "Alphabet.html",
     words: [
-      // Level 1: Simple CVC words
+      // Level 1: Simple CVC words (LKG)
       { word: "cat", syllables: ["c", "at"], meaning: "Cat", emoji: "🐱", level: 1 },
       { word: "dog", syllables: ["d", "og"], meaning: "Dog", emoji: "🐶", level: 1 },
       { word: "sun", syllables: ["s", "un"], meaning: "Sun", emoji: "☀️", level: 1 },
@@ -13,6 +13,10 @@ var WORD_DATA = {
       { word: "bus", syllables: ["b", "us"], meaning: "Bus", emoji: "🚌", level: 1 },
       { word: "cup", syllables: ["c", "up"], meaning: "Cup", emoji: "☕", level: 1 },
       { word: "bed", syllables: ["b", "ed"], meaning: "Bed", emoji: "🛏️", level: 1 },
+      { word: "bat", syllables: ["b", "at"], meaning: "Bat", emoji: "🏏", level: 1 },
+      { word: "box", syllables: ["b", "ox"], meaning: "Box", emoji: "📦", level: 1 },
+      { word: "fan", syllables: ["f", "an"], meaning: "Fan", emoji: "🌀", level: 1 },
+      { word: "red", syllables: ["r", "ed"], meaning: "Red", emoji: "🔴", level: 1 },
 
       // Level 2: Long vowels & digraphs
       { word: "cake", syllables: ["c", "ake"], meaning: "Cake", emoji: "🎂", level: 2 },
@@ -23,6 +27,10 @@ var WORD_DATA = {
       { word: "ship", syllables: ["sh", "ip"], meaning: "Ship", emoji: "🚢", level: 2 },
       { word: "star", syllables: ["st", "ar"], meaning: "Star", emoji: "⭐", level: 2 },
       { word: "book", syllables: ["b", "ook"], meaning: "Book", emoji: "📖", level: 2 },
+      { word: "fish", syllables: ["f", "ish"], meaning: "Fish", emoji: "🐟", level: 2 },
+      { word: "moon", syllables: ["m", "oon"], meaning: "Moon", emoji: "🌙", level: 2 },
+      { word: "frog", syllables: ["fr", "og"], meaning: "Frog", emoji: "🐸", level: 2 },
+      { word: "duck", syllables: ["d", "uck"], meaning: "Duck", emoji: "🦆", level: 2 },
 
       // Level 3: Multi-syllable words
       { word: "apple", syllables: ["ap", "ple"], meaning: "Apple", emoji: "🍎", level: 3 },
@@ -38,7 +46,7 @@ var WORD_DATA = {
       { word: "planet", syllables: ["plan", "et"], meaning: "Planet", emoji: "🪐", level: 3 },
       { word: "rocket", syllables: ["rock", "et"], meaning: "Rocket", emoji: "🚀", level: 3 },
 
-      // Level 4: Complex & multi-syllable words
+      // Level 4: Complex & 4th Standard words
       { word: "elephant", syllables: ["el", "e", "phant"], meaning: "Elephant", emoji: "🐘", level: 4 },
       { word: "butterfly", syllables: ["but", "ter", "fly"], meaning: "Butterfly", emoji: "🦋", level: 4 },
       { word: "umbrella", syllables: ["um", "brel", "la"], meaning: "Umbrella", emoji: "☂️", level: 4 },
@@ -50,7 +58,13 @@ var WORD_DATA = {
       { word: "treasure", syllables: ["trea", "sure"], meaning: "Treasure", emoji: "💎", level: 4 },
       { word: "adventure", syllables: ["ad", "ven", "ture"], meaning: "Adventure", emoji: "🧭", level: 4 },
       { word: "strawberry", syllables: ["straw", "ber", "ry"], meaning: "Strawberry", emoji: "🍓", level: 4 },
-      { word: "watermelon", syllables: ["wa", "ter", "mel", "on"], meaning: "Watermelon", emoji: "🍉", level: 4 }
+      { word: "watermelon", syllables: ["wa", "ter", "mel", "on"], meaning: "Watermelon", emoji: "🍉", level: 4 },
+      { word: "chocolate", syllables: ["choc", "o", "late"], meaning: "Chocolate", emoji: "🍫", level: 4 },
+      { word: "scientist", syllables: ["sci", "en", "tist"], meaning: "Scientist", emoji: "🔬", level: 4 },
+      { word: "astronaut", syllables: ["as", "tro", "naut"], meaning: "Astronaut", emoji: "👩‍🚀", level: 4 },
+      { word: "vegetable", syllables: ["veg", "e", "ta", "ble"], meaning: "Vegetable", emoji: "🥦", level: 4 },
+      { word: "celebrate", syllables: ["cel", "e", "brate"], meaning: "Celebrate", emoji: "🎉", level: 4 },
+      { word: "beautiful", syllables: ["beau", "ti", "ful"], meaning: "Beautiful", emoji: "✨", level: 4 }
     ]
   },
   te: {
@@ -92,7 +106,13 @@ var WORD_DATA = {
       { word: "పాఠశాల", syllables: ["పా", "ఠ", "శా", "ల"], meaning: "School", emoji: "🏫", level: 4 },
       { word: "సీతాకోకచిలుక", syllables: ["సీ", "తా", "కో", "క", "చి", "లు", "క"], meaning: "Butterfly", emoji: "🦋", level: 4 },
       { word: "పుస్తకం", syllables: ["పు", "స్త", "కం"], meaning: "Book", emoji: "📖", level: 4 },
-      { word: "ఆకాశం", syllables: ["ఆ", "కా", "శం"], meaning: "Sky", emoji: "🌤️", level: 4 }
+      { word: "ఆకాశం", syllables: ["ఆ", "కా", "శం"], meaning: "Sky", emoji: "🌤️", level: 4 },
+      { word: "ఉపాధ్యాయుడు", syllables: ["ఉ", "పా", "ధ్యా", "యు", "డు"], meaning: "Teacher", emoji: "👩‍🏫", level: 4 },
+      { word: "చంద్రుడు", syllables: ["చం", "ద్రు", "డు"], meaning: "Moon", emoji: "🌙", level: 4 },
+      { word: "సూర్యుడు", syllables: ["సూ", "ర్యు", "డు"], meaning: "Sun", emoji: "☀️", level: 4 },
+      { word: "నక్షత్రం", syllables: ["న", "క్ష", "త్రం"], meaning: "Star", emoji: "⭐", level: 4 },
+      { word: "సముద్రం", syllables: ["స", "ము", "ద్రం"], meaning: "Ocean", emoji: "🌊", level: 4 },
+      { word: "విద్యార్థి", syllables: ["వి", "ద్యా", "ర్థి"], meaning: "Student", emoji: "🎒", level: 4 }
     ]
   },
   hi: {
@@ -134,7 +154,13 @@ var WORD_DATA = {
       { word: "विद्यालय", syllables: ["वि", "द्या", "ल", "य"], meaning: "School", emoji: "🏫", level: 4 },
       { word: "तितली", syllables: ["ति", "त", "ली"], meaning: "Butterfly", emoji: "🦋", level: 4 },
       { word: "सूरजमुखी", syllables: ["सू", "र", "ज", "मु", "खी"], meaning: "Sunflower", emoji: "🌻", level: 4 },
-      { word: "इंद्रधनुष", syllables: ["इं", "द्र", "ध", "नु", "ष"], meaning: "Rainbow", emoji: "🌈", level: 4 }
+      { word: "इंद्रधनुष", syllables: ["इं", "द्र", "ध", "नु", "ष"], meaning: "Rainbow", emoji: "🌈", level: 4 },
+      { word: "पुस्तकालय", syllables: ["पु", "स्त", "का", "ल", "य"], meaning: "Library", emoji: "📚", level: 4 },
+      { word: "चिकित्सालय", syllables: ["चि", "कि", "त्सा", "ल", "य"], meaning: "Hospital", emoji: "🏥", level: 4 },
+      { word: "पर्यावरण", syllables: ["प", "र्या", "व", "र", "ण"], meaning: "Environment", emoji: "🌍", level: 4 },
+      { word: "वैज्ञानिक", syllables: ["वै", "ज्ञा", "नि", "क"], meaning: "Scientist", emoji: "🔬", level: 4 },
+      { word: "अध्यापक", syllables: ["अ", "ध्या", "प", "क"], meaning: "Teacher", emoji: "👩‍🏫", level: 4 },
+      { word: "अंतरिक्ष", syllables: ["अं", "त", "रि", "क्ष"], meaning: "Space", emoji: "🚀", level: 4 }
     ]
   },
   ur: {
@@ -170,7 +196,13 @@ var WORD_DATA = {
       { word: "اسکول", syllables: ["ا", "سکو", "ل"], meaning: "School", emoji: "🏫", level: 4 },
       { word: "تتلی", syllables: ["ت", "ت", "لی"], meaning: "Butterfly", emoji: "🦋", level: 4 },
       { word: "ہسپتال", syllables: ["ہ", "سپ", "تا", "ل"], meaning: "Hospital", emoji: "🏥", level: 4 },
-      { word: "آسمان", syllables: ["آ", "س", "ما", "ن"], meaning: "Sky", emoji: "🌤️", level: 4 }
+      { word: "آسمان", syllables: ["آ", "س", "ما", "ن"], meaning: "Sky", emoji: "🌤️", level: 4 },
+      { word: "سمندر", syllables: ["س", "من", "در"], meaning: "Ocean", emoji: "🌊", level: 4 },
+      { word: "پہاڑ", syllables: ["پ", "ہا", "ڑ"], meaning: "Mountain", emoji: "⛰️", level: 4 },
+      { word: "سائنس", syllables: ["سا", "ئ", "نس"], meaning: "Science", emoji: "🔬", level: 4 },
+      { word: "کمپیوٹر", syllables: ["کم", "پیو", "ٹر"], meaning: "Computer", emoji: "💻", level: 4 },
+      { word: "خوبصورت", syllables: ["خو", "ب", "صو", "رت"], meaning: "Beautiful", emoji: "✨", level: 4 },
+      { word: "دوست", syllables: ["دو", "ست"], meaning: "Friend", emoji: "🤝", level: 4 }
     ]
   },
   ar: {
@@ -206,7 +238,13 @@ var WORD_DATA = {
       { word: "مَدْرَسَة", syllables: ["مَ", "دْ", "رَ", "سَ", "ة"], meaning: "School", emoji: "🏫", level: 4 },
       { word: "فَرَاشَة", syllables: ["فَ", "رَا", "شَ", "ة"], meaning: "Butterfly", emoji: "🦋", level: 4 },
       { word: "مُسْتَشْفَى", syllables: ["مُ", "سْ", "تَ", "شْ", "فَى"], meaning: "Hospital", emoji: "🏥", level: 4 },
-      { word: "بُرْتُقَال", syllables: ["بُ", "رْ", "تُ", "قَا", "ل"], meaning: "Orange", emoji: "🍊", level: 4 }
+      { word: "بُرْتُقَال", syllables: ["بُ", "رْ", "تُ", "قَا", "ل"], meaning: "Orange", emoji: "🍊", level: 4 },
+      { word: "حَدِيقَة", syllables: ["حَ", "دِي", "قَ", "ة"], meaning: "Garden", emoji: "🏡", level: 4 },
+      { word: "مَكْتَبَة", syllables: ["مَ", "كْ", "تَ", "بَ", "ة"], meaning: "Library", emoji: "📚", level: 4 },
+      { word: "طَائِرَة", syllables: ["طَ", "ائِ", "رَ", "ة"], meaning: "Airplane", emoji: "✈️", level: 4 },
+      { word: "مُعَلِّم", syllables: ["مُ", "عَ", "لِّ", "م"], meaning: "Teacher", emoji: "👩‍🏫", level: 4 },
+      { word: "كَوْكَب", syllables: ["كَ", "وْ", "كَ", "ب"], meaning: "Planet", emoji: "🪐", level: 4 },
+      { word: "أَسَد", syllables: ["أَ", "سَ", "د"], meaning: "Lion", emoji: "🦁", level: 4 }
     ]
   }
 };
