@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="validate.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="matra.css">
+  <title>Telugu Othulu (తెలుగు ఒత్తులు)</title>
+  <style>
+    body {
+      font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+    }
+    .cons-btn.wide {
+      padding: 0 18px;
+      font-size: 16px;
+    }
+    .othu-word {
+      font-size: 16px;
+      font-weight: 700;
+      color: #7bed9f;
+    }
+  </style>
+</head>
+<body ng-app="newApp">
+  <div ng-controller="othuluCtrl" id="controller">
+    <div class="header">
+      <h1>తెలుగు ఒత్తులు</h1>
+      <div class="header-links">
+        <a href="teluguAlpha.html">Alphabet Chart</a>
+        <a href="teluguMatra.html">Matras</a>
+        <a href="teluguTest.html">Take Test</a>
+        <a href="index.html">Go to Home</a>
+      </div>
+    </div>
+
+    <loader id="loader"></loader>
+
+    <div class="matra-shell ng-cloak">
+      <div class="panel">
+        <h2 class="panel-title">Select Base Letter (అక్షరం)</h2>
+        <p class="panel-sub">
+          Use <strong>ద్విత్వాక్షరాలు (Double)</strong> to learn each వత్తు with an example word, or pick any consonant to build <strong>సంయుక్తాక్షరాలు</strong>.
+        </p>
+        <div class="consonant-bar">
+          <button type="button"
+                  class="cons-btn wide"
+                  ng-class="{active: baseMode === 'double'}"
+                  ng-click="selectDouble()">
+            ద్విత్వాక్షరాలు (Double)
+          </button>
+          <button type="button"
+                  class="cons-btn"
+                  ng-repeat="c in baseConsonants"
+                  ng-class="{active: baseMode === 'custom' && selectedBase === c}"
+                  ng-click="selectBase(c)">
+            {{c}}
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">
+          {{baseMode === 'double' ? 'తెలుగు ఒత్తులు (ద్విత్వాక్షరాలు)' : selectedBase + ' తో సంయుక్తాక్షరాలు'}}
+        </h2>
+        <div class="play-all-wrap">
+          <button type="button" class="play-all-btn" ng-click="togglePlayAll()">
+            {{playingAll ? '⏹ Stop' : '🔊 Play All'}}
+          </button>
+        </div>
+
+        <div class="matra-grid">
+          <button type="button"
+                  class="matra-card"
+                  ng-repeat="o in othulu track by $index"
+                  ng-class="{active: activeIdx === $index}"
+                  ng-click="playOthu(o, $index)">
+            <span class="matra-syllable">{{combinedText(o)}}</span>
+            <span class="matra-meta">
+              <span>{{getBase(o)}} + ్{{o.c}}</span>
+            </span>
+            <span class="matra-name">{{o.c}} వత్తు</span>
+            <span class="othu-word" ng-if="baseMode === 'double' && o.word">{{o.word}}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var app = angular.module("newApp", []);
+
+    app.directive('loader', function($http, $templateCache) {
+      return {
+        restrict: 'E',
+        link: function(scope, element) {
+          $http.get('loader.html', { cache: $templateCache }).then(function(response) {
+            element.html(response.data);
+          });
+        }
+      };
+    });
+
+    app.controller('othuluCtrl', function($scope, $timeout) {
+      var playAllTimer = null;
+
+      $scope.baseConsonants = [
+        "క", "గ", "చ", "జ", "ట", "డ", "ణ", "త", "ద", "న", "ప", "బ", "మ", "య", "ర", "ల", "వ", "శ", "ష", "స", "హ"
+      ];
+
+      $scope.othulu = [
+        { c: "క", word: "అక్క" },
+        { c: "ఖ", word: "మూర్ఖుడు" },
+        { c: "గ", word: "మొగ్గ" },
+        { c: "ఘ", word: "దిగ్ఘన" },
+        { c: "చ", word: "పిచ్చుక" },
+        { c: "ఛ", word: "స్వచ్ఛం" },
+        { c: "జ", word: "బజ్జీ" },
+        { c: "ఝ", word: "నిర్ఝరం" },
+        { c: "ట", word: "చెట్టు" },
+        { c: "ఠ", word: "నిష్ఠ" },
+        { c: "డ", word: "గడ్డం" },
+        { c: "ఢ", word: "దృఢం" },
+        { c: "ణ", word: "కన్ను / పుణ్యం" },
+        { c: "త", word: "అత్త" },
+        { c: "థ", word: "పృథ్వి" },
+        { c: "ద", word: "అద్దం" },
+        { c: "ధ", word: "బుద్ధి" },
+        { c: "న", word: "అన్న" },
+        { c: "ప", word: "కుప్ప" },
+        { c: "ఫ", word: "కఫం" },
+        { c: "బ", word: "డబ్బా" },
+        { c: "భ", word: "సభ్యత" },
+        { c: "మ", word: "అమ్మ" },
+        { c: "య", word: "అయ్య" },
+        { c: "ర", word: "కర్ర" },
+        { c: "ల", word: "పిల్లి" },
+        { c: "వ", word: "అవ్వ" },
+        { c: "శ", word: "నిశ్శబ్దం" },
+        { c: "ష", word: "వర్షం" },
+        { c: "స", word: "బస్సు" },
+        { c: "హ", word: "సింహం" },
+        { c: "ళ", word: "కళ్ళు" },
+        { c: "క్ష", word: "పక్షి" },
+        { c: "ఱ", word: "గొఱ్ఱె" }
+      ];
+
+      $scope.baseMode = 'double';
+      $scope.selectedBase = 'క';
+      $scope.activeIdx = -1;
+      $scope.playingAll = false;
+
+      $scope.selectDouble = function() {
+        $scope.stopPlayAll();
+        $scope.baseMode = 'double';
+        $scope.activeIdx = -1;
+      };
+
+      $scope.selectBase = function(c) {
+        $scope.stopPlayAll();
+        $scope.baseMode = 'custom';
+        $scope.selectedBase = c;
+        $scope.activeIdx = -1;
+      };
+
+      $scope.getBase = function(o) {
+        return $scope.baseMode === 'double' ? o.c : $scope.selectedBase;
+      };
+
+      $scope.combinedText = function(o) {
+        return $scope.getBase(o) + "్" + o.c;
+      };
+
+      function speakText(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'te-IN';
+        utter.rate = 0.82;
+        window.speechSynthesis.speak(utter);
+      }
+
+      $scope.playOthu = function(o, idx) {
+        $scope.activeIdx = idx;
+        var text = $scope.combinedText(o);
+        if ($scope.baseMode === 'double' && o.word) {
+          text = text + ", " + o.word;
+        }
+        speakText(text);
+      };
+
+      $scope.stopPlayAll = function() {
+        if (playAllTimer) {
+          $timeout.cancel(playAllTimer);
+          playAllTimer = null;
+        }
+        $scope.playingAll = false;
+      };
+
+      $scope.togglePlayAll = function() {
+        if ($scope.playingAll) {
+          $scope.stopPlayAll();
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          return;
+        }
+        $scope.playingAll = true;
+        var i = 0;
+
+        function step() {
+          if (!$scope.playingAll || i >= $scope.othulu.length) {
+            $scope.playingAll = false;
+            $scope.activeIdx = -1;
+            return;
+          }
+          $scope.playOthu($scope.othulu[i], i);
+          i += 1;
+          playAllTimer = $timeout(step, 1600);
+        }
+
+        step();
+      };
+
+      $scope.initiate = function() {
+        $('#loader').hide();
+      };
+
+      $timeout(function() {
+        $('#loader').hide();
+      }, 600);
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZCM5PW9N9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1ZCM5PW9N9');
+  </script>
+</body>
+</html>
