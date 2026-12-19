@@ -49,22 +49,33 @@
     }
   }
 
-  function playFallbackTts(text, lang) {
+  function playBrowserSpeech(text, lang, rate) {
+    if (!('speechSynthesis' in global)) return;
+    var voice = findVoice(lang);
+    var utter = new SpeechSynthesisUtterance(text);
+    if (voice) {
+      utter.voice = voice;
+      utter.lang = voice.lang || lang;
+    } else {
+      utter.lang = lang;
+    }
+    utter.rate = rate || 0.82;
+    global.speechSynthesis.speak(utter);
+  }
+
+  function playFallbackTts(text, lang, rate) {
     var shortLang = (lang || 'en').toLowerCase().split('-')[0];
     var url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' +
       encodeURIComponent(shortLang) + '&q=' + encodeURIComponent(text);
 
     currentAudio = new Audio(url);
+    currentAudio.onerror = function() {
+      playBrowserSpeech(text, lang, rate);
+    };
     var playPromise = currentAudio.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(function() {
-        // Last resort: try browser speechSynthesis even if no matching voice was listed
-        if ('speechSynthesis' in global) {
-          var utter = new SpeechSynthesisUtterance(text);
-          utter.lang = lang;
-          utter.rate = 0.82;
-          global.speechSynthesis.speak(utter);
-        }
+        playBrowserSpeech(text, lang, rate);
       });
     }
   }
@@ -73,17 +84,19 @@
     if (!text) return;
     stopAudio();
 
-    var voice = findVoice(lang);
-    if ('speechSynthesis' in global && voice) {
-      var utter = new SpeechSynthesisUtterance(text);
-      utter.voice = voice;
-      utter.lang = voice.lang || lang;
-      utter.rate = rate || 0.82;
-      global.speechSynthesis.speak(utter);
+    var shortLang = (lang || 'en').toLowerCase().split('-')[0];
+    if (shortLang === 'ur' || shortLang === 'ar') {
+      playFallbackTts(text, lang, rate);
       return;
     }
 
-    playFallbackTts(text, lang);
+    var voice = findVoice(lang);
+    if ('speechSynthesis' in global && voice) {
+      playBrowserSpeech(text, lang, rate);
+      return;
+    }
+
+    playFallbackTts(text, lang, rate);
   }
 
   global.AFORAPPLE_TTS = {

@@ -47,7 +47,8 @@ app.controller('appCtrl', function($scope, $timeout) {
 
   $scope.playMatra = function(m, idx) {
     $scope.activeIdx = idx;
-    speakText($scope.combinedText(m));
+    var text = (m.speechPrefix || '') + $scope.combinedText(m) + (m.speechSuffix || '');
+    speakText(text);
   };
 
   $scope.stopPlayAll = function() {
