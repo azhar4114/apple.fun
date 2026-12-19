@@ -371,15 +371,23 @@ function getCacheKeyFromUrl(url, scopeKey) {
   return "aforapple-cache:" + match[1] + ":" + scope;
 }
 
+function getValidationUrl() {
+  if (window.AFORAPPLE_DATA_PAGE) {
+    return window.location.href.replace(/\/[^/?#]+(?:[?#].*)?$/, "/" + window.AFORAPPLE_DATA_PAGE);
+  }
+  return window.location.href;
+}
+
 function validateKeyWithRateLimit(key, ipAddress) {
+  const validationUrl = getValidationUrl();
   const data = new URLSearchParams();
   data.append("key", key);
   data.append("action", "validate");
   data.append("deviceId", getDeviceId());
   data.append("ip", ipAddress);
-  data.append("url", window.location.href);
+  data.append("url", validationUrl);
 
-  const cacheKey = getCacheKeyFromUrl(window.location.href, key);
+  const cacheKey = getCacheKeyFromUrl(validationUrl, key);
   const cachedData = localStorage.getItem(cacheKey);
   const parsedCache = parseJson(cachedData, null);
   const now = new Date().getTime();
