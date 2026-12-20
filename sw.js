@@ -1,5 +1,8 @@
-const CACHE_NAME = 'aforapple-v1';
+const CACHE_NAME = 'aforapple-v2';
 const CORE_ASSETS = [
+  'manifest.webmanifest',
+  'images/icon-192.png',
+  'images/icon-512.png',
   'styles.css',
   'alphabet-test.css',
   'matra.css',

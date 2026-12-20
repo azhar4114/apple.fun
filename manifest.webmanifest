@@ -1,0 +1,24 @@
+{
+  "name": "Aforapple.fun — Multilingual Classroom Learning",
+  "short_name": "Aforapple",
+  "description": "Interactive alphabet charts, tests, matras, and word reading for English, Telugu, Hindi, Urdu, and Arabic.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1628",
+  "theme_color": "#1e3c72",
+  "icons": [
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

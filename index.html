@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e3c72">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
   <title>Aforapple.fun | Interactive Multilingual Classroom Learning</title>
   <meta
     name="description"
@@ -849,6 +852,12 @@
       <a href="#library-overview" data-public-label="Library Overview" data-public-href="#library-overview" data-catalog-label="All Lessons" data-catalog-href="#lesson-catalog">Library Overview</a>
     </nav>
     <div class="status-badge" data-access-badge-target></div>
+    <button
+      type="button"
+      class="mini-cta"
+      id="install-app-btn"
+      style="display:none; border:none; cursor:pointer;"
+    >Install App</button>
     <a
       class="mini-cta"
       href="contact.html"
@@ -1659,6 +1668,34 @@
     }
     gtag("js", new Date());
     gtag("config", "G-1ZCM5PW9N9");
+
+    (function() {
+      var deferredPrompt = null;
+      var installBtn = document.getElementById("install-app-btn");
+      window.addEventListener("beforeinstallprompt", function(e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) {
+          installBtn.style.display = "inline-flex";
+        }
+      });
+      if (installBtn) {
+        installBtn.addEventListener("click", function() {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function() {
+            deferredPrompt = null;
+            installBtn.style.display = "none";
+          });
+        });
+      }
+      window.addEventListener("appinstalled", function() {
+        deferredPrompt = null;
+        if (installBtn) {
+          installBtn.style.display = "none";
+        }
+      });
+    })();
   </script>
 </body>
 </html>
