@@ -85,7 +85,7 @@
     stopAudio();
 
     var shortLang = (lang || 'en').toLowerCase().split('-')[0];
-    if (shortLang === 'ur' || shortLang === 'ar') {
+    if (shortLang === 'te' || shortLang === 'hi' || shortLang === 'ur' || shortLang === 'ar') {
       playFallbackTts(text, lang, rate);
       return;
     }

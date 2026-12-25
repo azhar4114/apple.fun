@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aforapple-v2';
+const CACHE_NAME = 'aforapple-v3';
 const CORE_ASSETS = [
   'manifest.webmanifest',
   'images/icon-192.png',
@@ -72,7 +72,7 @@ self.addEventListener('activate', function(event) {
 });
 
 self.addEventListener('fetch', function(event) {
-  if (event.request.method !== 'GET') {
+  if (event.request.method !== 'GET' || event.request.headers.get('range')) {
     return;
   }
 
@@ -88,7 +88,7 @@ self.addEventListener('fetch', function(event) {
   if (isHtmlNavigation(event.request, url)) {
     event.respondWith(
       fetch(event.request).then(function(response) {
-        if (response && response.ok) {
+        if (response && response.status === 200) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(function(cache) {
             cache.put(event.request, copy);
@@ -109,7 +109,7 @@ self.addEventListener('fetch', function(event) {
           return cached;
         }
         return fetch(event.request).then(function(response) {
-          if (response && response.ok) {
+          if (response && response.status === 200) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then(function(cache) {
               cache.put(event.request, copy);
